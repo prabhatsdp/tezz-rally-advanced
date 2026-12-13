@@ -49,7 +49,7 @@ namespace TezzRally
         private float steeringLimit = 30;
 
         [Header("Suspension Fit (cm)")]
-        [SerializeField, Range(-8, 12), Tooltip("Moves the body relative to the wheels. Negative brings the arches closer to the tires. Positive raises the body. In Play Mode press R to apply all three suspension fit settings.")]
+        [SerializeField, Range(-20, 20), Tooltip("Moves the body relative to the wheels. Negative brings the arches closer to the tires. Positive raises the body. In Play Mode press R to apply all three suspension fit settings.")]
         private float rideHeightOffsetCm = -5;
         [SerializeField, Range(4, 24), Tooltip("How far a wheel can move up from its neutral position. More absorbs bigger bumps. A lowered body leaves less room above the tire, so the rig caps this setting to protect the arches.")]
         private float compressionTravelCm = 12.5f;
@@ -79,8 +79,9 @@ namespace TezzRally
         private float appliedCompression, appliedDroop;
         private bool poseInitialized;
 
-        public float RideHeightOffset => Mathf.Clamp(rideHeightOffsetCm, -8, 12) * .01f;
-        public float CompressionTravel => Mathf.Min(Mathf.Clamp(compressionTravelCm, 4, 24) * .01f, .125f + RideHeightOffset);
+        public float RideHeightOffset => Mathf.Clamp(rideHeightOffsetCm, -20, 20) * .01f;
+        public float CompressionTravel => Mathf.Min(Mathf.Clamp(compressionTravelCm, 4, 24) * .01f,
+            Mathf.Max(0, .125f + RideHeightOffset));
         public float DroopTravel => Mathf.Clamp(droopTravelCm, 8, 28) * .01f;
 
         public Rigidbody Body => body;
@@ -295,6 +296,7 @@ namespace TezzRally
             // Center a symmetric joint limit between the separate upward and downward endpoints.
             float midpoint = (appliedCompression - appliedDroop) * .5f;
             float halfSpan = (appliedCompression + appliedDroop) * .5f;
+            float centerReserve = Mathf.Min(.02f, appliedCompression);
             for (int axle = 0; axle < axleJoints.Length; axle++)
                 for (int j = 0; j < axleJoints[axle].Length; j++)
                 {
@@ -304,7 +306,7 @@ namespace TezzRally
                     var limit = joint.linearLimit;
                     // Preserve the center joint's slightly shorter range from the original solid-axle rig.
                     bool center = joint.xMotion == ConfigurableJointMotion.Locked;
-                    limit.limit = halfSpan - (center ? .02f : 0);
+                    limit.limit = halfSpan - (center ? centerReserve : 0);
                     joint.linearLimit = limit;
                 }
         }
@@ -436,7 +438,8 @@ namespace TezzRally
             float inverseCornerMass = 2 / w.axle.mass + state.Length / body.mass;
             damping /= 1 + damping * inverseCornerMass * dt;
             float push = staticWeight + compression * tuning.springRate + rate * damping;
-            push += Mathf.Max(0, compression - Mathf.Max(.01f, appliedCompression - .04f)) * 155000;
+            float bumpStop = Mathf.Min(appliedCompression, Mathf.Max(.01f, appliedCompression - .04f));
+            push += Mathf.Max(0, compression - bumpStop) * 155000;
             push -= Mathf.Max(0, -compression - Mathf.Max(.01f, appliedDroop - .065f)) * 95000;
             Vector3 force = axis * Mathf.Clamp(push, -14000, 25000);
             w.axle.AddForceAtPosition(-force, hub);
