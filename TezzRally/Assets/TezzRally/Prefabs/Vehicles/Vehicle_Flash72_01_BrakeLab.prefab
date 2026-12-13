@@ -3481,6 +3481,7 @@ MonoBehaviour:
     driven: 1
   tire: {fileID: 11400000, guid: 0496c54e5a1734d60a770e88dca3322b, type: 2}
   steeringLimit: 30
+  forwardReverseGripMultiplier: 1
   rideHeightOffsetCm: -5
   compressionTravelCm: 12.5
   droopTravelCm: 23.5

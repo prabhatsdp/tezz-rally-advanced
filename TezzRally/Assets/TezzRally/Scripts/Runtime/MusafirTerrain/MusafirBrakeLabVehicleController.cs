@@ -49,6 +49,10 @@ namespace TezzRally
         [SerializeField, Range(0, 55), Tooltip("The front wheel angle allowed by the body and steering linkage.")]
         private float steeringLimit = 30;
 
+        [Header("Tire Grip")]
+        [SerializeField, Min(.05f), Tooltip("Scales straight-line traction at all four tires on every surface, in forward and reverse. 1 keeps the original grip. Higher helps the tires bite under acceleration and braking. Lower makes it easier to spin or skid. Sideways grip is tuned separately.")]
+        private float forwardReverseGripMultiplier = 1f;
+
         [Header("Suspension Fit (cm)")]
         [SerializeField, Range(-20, 20), Tooltip("Moves the body relative to the wheels. Negative brings the arches closer to the tires. Positive raises the body. In Play Mode press R to apply all three suspension fit settings.")]
         private float rideHeightOffsetCm = -5;
@@ -380,8 +384,7 @@ namespace TezzRally
                         strongest = w.load;
                         CurrentSurfaceName = w.surface ? w.surface.displayName : fallback ? fallback.surfaceName : "Ground";
                     }
-                    float grip = w.surface ? w.surface.forwardGrip : fallback ? fallback.forwardGrip : 1;
-                    w.traction = w.load * grip * TireGrip(w.surface) * radius;
+                    w.traction = w.load * ForwardGrip(w) * TireGrip(w.surface) * radius;
                 }
                 else
                 {
@@ -457,6 +460,12 @@ namespace TezzRally
             (1 - Mathf.InverseLerp(limit * .70f, limit, speed * Mathf.Sign(driveInput)));
 
         private float TireGrip(MusafirTerrainProfile surface) => tire ? tire.Grip(surface ? surface.kind : MusafirTerrainProfile.SurfaceKind.Hard) : 1;
+
+        private float ForwardGrip(WheelState w)
+        {
+            float surfaceGrip = w.surface ? w.surface.forwardGrip : w.hardSurface ? w.hardSurface.forwardGrip : 1;
+            return surfaceGrip * Mathf.Max(.05f, forwardReverseGripMultiplier);
+        }
 
         private void ApplySuspension(int i, float dt)
         {
@@ -571,7 +580,7 @@ namespace TezzRally
             w.groundSpeed = along;
             w.sideSlip = side / Mathf.Max(1.2f, Mathf.Abs(along));
             float grip = TireGrip(surface);
-            float fx = w.load * grip * (surface ? surface.forwardGrip : old ? old.forwardGrip : 1);
+            float fx = w.load * grip * ForwardGrip(w);
             float fy = w.load * grip * (surface ? surface.sidewaysGrip : old ? old.sidewaysGrip : 1);
             if (handbrake && !wheels[i].front) fy *= tuning.handbrakeSideGrip;
             float sliding = surface ? surface.slidingGrip : .75f;

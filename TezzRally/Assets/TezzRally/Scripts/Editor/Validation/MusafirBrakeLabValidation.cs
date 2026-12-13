@@ -60,6 +60,7 @@ namespace TezzRally.Editor
             var tuning = settings.FindProperty("customTuning");
             var service = tuning.FindPropertyRelative("brakeForce");
             var handbrake = tuning.FindPropertyRelative("handbrakeForce");
+            var forwardGrip = settings.FindProperty("forwardReverseGripMultiplier");
             float savedService = service.floatValue;
             float savedHandbrake = handbrake.floatValue;
             var bindings = settings.FindProperty("wheels");
@@ -125,6 +126,14 @@ namespace TezzRally.Editor
                 Debug.Log($"TEZZ Brake Lab passed. Sand power slip {powerSlip:P0}, sideways slip {lockedSideSlip:P0} while locked " +
                     $"and {maxSideSlip:P0} after release, " +
                     $"spinning rear tires sliding in {poweredSlideTicks} wheel-ticks.");
+
+                SetForwardGrip(1.25f);
+                float highGripPowerSlip = Launch(1);
+                Require(highGripPowerSlip < powerSlip, "Higher longitudinal grip should reduce wheelspin on sand.");
+                Debug.Log($"TEZZ Sand power slip at 1× / 1.25×: {powerSlip:P0} / {highGripPowerSlip:P0}.");
+                SetBrakes(50000, savedHandbrake);
+                CheckStraightLineGrip(reverse: false);
+                CheckStraightLineGrip(reverse: true);
             }
             finally { InputSystem.RemoveDevice(keyboard); }
 
@@ -181,14 +190,39 @@ namespace TezzRally.Editor
                 Require(Enumerable.Range(firstWheel, count).All(w => !car.IsWheelBrakeLocked(w)), "Release should clear the brake-lock state.");
             }
 
-            float Launch(int station, bool lockedDiffs = false)
+            void CheckStraightLineGrip(bool reverse)
+            {
+                float low = BrakeOnSand(.75f);
+                float stock = BrakeOnSand(1f);
+                float high = BrakeOnSand(1.25f);
+                string direction = reverse ? "reverse" : "forward";
+                Require(low < stock && stock < high,
+                    $"Higher longitudinal grip should increase straight-line braking in {direction}.");
+                Debug.Log($"TEZZ Straight-line grip in {direction} on sand. Speed lost at 0.75× / 1× / 1.25×: " +
+                    $"{low * 3.6f:F1} / {stock * 3.6f:F1} / {high * 3.6f:F1} km/h.");
+
+                float BrakeOnSand(float multiplier)
+                {
+                    SetForwardGrip(1);
+                    Launch(1, reverse: reverse);
+                    float entry = Mathf.Abs(car.ForwardSpeed);
+                    SetForwardGrip(multiplier);
+                    Send(Key.B);
+                    for (int i = 0; i < 12; i++) Tick();
+                    Require(Enumerable.Range(0, 4).All(car.IsWheelBrakeLocked),
+                        "The grip comparison should measure sliding with four locked wheels.");
+                    return entry - Mathf.Abs(car.ForwardSpeed);
+                }
+            }
+
+            float Launch(int station, bool lockedDiffs = false, bool reverse = false)
             {
                 car.SetLocks(lockedDiffs, lockedDiffs, lockedDiffs);
                 driver.ResetAt(station);
                 Physics.SyncTransforms();
                 Send();
                 for (int i = 0; i < 80; i++) Tick();
-                Send(Key.UpArrow);
+                Send(reverse ? Key.DownArrow : Key.UpArrow);
                 float slip = 0;
                 for (int i = 0; i < 108; i++)
                 {
@@ -196,7 +230,8 @@ namespace TezzRally.Editor
                     if (car.ForwardSpeed > 2 && car.IsWheelGrounded(2))
                         slip = Mathf.Max(slip, car.GetWheelSlip(2));
                 }
-                Require(car.ForwardSpeed > 5, "Expected enough speed to check brake lock while moving.");
+                Require(reverse ? car.ForwardSpeed < -2.5f : car.ForwardSpeed > 5,
+                    "Expected enough speed to check brake lock while moving.");
                 return slip;
             }
 
@@ -205,6 +240,13 @@ namespace TezzRally.Editor
                 settings.Update();
                 service.floatValue = foot;
                 handbrake.floatValue = rear;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+            }
+
+            void SetForwardGrip(float multiplier)
+            {
+                settings.Update();
+                forwardGrip.floatValue = multiplier;
                 settings.ApplyModifiedPropertiesWithoutUndo();
             }
 
