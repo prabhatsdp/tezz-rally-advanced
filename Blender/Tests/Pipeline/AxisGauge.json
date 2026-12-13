@@ -1,0 +1,11 @@
+{
+  "assetId": "AxisGauge",
+  "assetName": "Phase 0 test gauge",
+  "category": "PipelineTest",
+  "collection": "AxisGauge",
+  "materials": {
+    "M_GaugeBody": {"baseColor":"#84989A"},
+    "M_GaugeForward": {"baseColor":"#E18959"}
+  },
+  "physics": {"classification":"Dynamic","collider":"Box","surface":"Wood","mass":8}
+}

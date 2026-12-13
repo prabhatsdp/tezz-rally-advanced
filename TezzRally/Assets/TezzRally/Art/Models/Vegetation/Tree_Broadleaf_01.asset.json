@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Tree_Broadleaf_01",
+  "assetName": "Spreading broadleaf",
+  "category": "Vegetation",
+  "sourceBlenderFile": "Blender/Assets/Vegetation/Trees/BroadleafTrees.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png",
+      "rowAndApproximateX": "1 39"
+    },
+    {
+      "file": "References/Images/Models/Low-Poly Rally Asset Library Sheet.png",
+      "rowAndApproximateX": "2 16"
+    },
+    {
+      "file": "References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png",
+      "rowAndApproximateX": "3 20"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vegetation/Tree_Broadleaf_01.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vegetation/Tree_Broadleaf_01.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_01.prefab",
+  "blenderDimensions": {
+    "x": 11.365043640136719,
+    "y": 8.296465873718262,
+    "z": 10.600000381469727
+  },
+  "unityDimensions": {
+    "x": 11.365043640136719,
+    "y": 10.600000381469727,
+    "z": 8.296465873718262
+  },
+  "triangleCount": 1816,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Broadleaf_Bark",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Bark.mat"
+    },
+    {
+      "slot": "M_Broadleaf_Crown",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Crown.mat"
+    },
+    {
+      "slot": "M_Broadleaf_Spray",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Spray.mat"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Bark.png",
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Spray.png"
+  ],
+  "lodScreenHeights": [
+    0.22,
+    0.093,
+    0.018
+  ],
+  "physics": {
+    "classification": "Static",
+    "collider": "Capsule",
+    "surface": "Wood",
+    "primitive": {
+      "center": {
+        "x": 0,
+        "y": 1.4400000000000002,
+        "z": 0
+      },
+      "height": 2.95,
+      "radius": 0.31
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "b7c62a41cf74964b2f646c76037fea80a6b708e904a04fa1b6279ab747cb1900",
+  "fbxSha256": "1b85c0e2a65a40778a73a0e4fbf931c180a8600ce1ea8b653e4f7f2a59dc01b1"
+}

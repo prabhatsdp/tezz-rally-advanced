@@ -1,0 +1,9 @@
+{
+  "profiles": [
+    {"id":"GoldenHour","elevation":23,"azimuth":235,"sun":"#FFD2A3","intensity":1.65,"skyTop":"#728BAE","skyHorizon":"#EBC4AC","ambientSky":"#B6BCDF","ambientGround":"#8F776A","fog":"#C3ACAA","fogDensity":0.006,"ambientStrength":0.42,"shadowStrength":0.80,"bloom":0.07,"exposure":0.0},
+    {"id":"ClearDay","elevation":52,"azimuth":215,"sun":"#FFF0DA","intensity":2.0,"skyTop":"#719FCF","skyHorizon":"#CCDDE7","ambientSky":"#C1D5EB","ambientGround":"#8D8872","fog":"#CBD9E3","fogDensity":0.0025,"ambientStrength":0.5,"shadowStrength":0.80,"bloom":0.02,"exposure":0.0},
+    {"id":"Overcast","elevation":48,"azimuth":235,"sun":"#E3E9F5","intensity":0.42,"skyTop":"#A4A9BA","skyHorizon":"#DDDCE3","ambientSky":"#CDD0DF","ambientGround":"#99918D","fog":"#C5CAD8","fogDensity":0.007,"ambientStrength":0.75,"shadowStrength":0.28,"bloom":0.0,"exposure":0.0},
+    {"id":"Sunset","elevation":10,"azimuth":246,"sun":"#FFAB79","intensity":1.5,"skyTop":"#777AAB","skyHorizon":"#F6B3A7","ambientSky":"#A9AED9","ambientGround":"#946F73","fog":"#D6A6B2","fogDensity":0.009,"ambientStrength":0.38,"shadowStrength":0.84,"bloom":0.08,"exposure":0.0},
+    {"id":"Neutral","elevation":44,"azimuth":220,"sun":"#FFFFFF","intensity":1.25,"skyTop":"#A5A5A5","skyHorizon":"#DBDBDB","ambientSky":"#C7C7C7","ambientGround":"#888888","fog":"#CBCBCB","fogDensity":0.0,"ambientStrength":0.58,"shadowStrength":0.55,"bloom":0.0,"exposure":0.0}
+  ]
+}

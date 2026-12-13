@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfe9481b9ec1648b9a022519c4b346cd, type: 3}
+  m_Name: Neutral
+  m_EditorClassIdentifier: Assembly-CSharp::TezzRally.ShowcaseLightingProfile
+  sunAngles: {x: 44, y: 220}
+  sunColor: {r: 1, g: 1, b: 1, a: 1}
+  sunIntensity: 1.25
+  shadowStrength: 0.55
+  ambientSky: {r: 0.78039217, g: 0.78039217, b: 0.78039217, a: 1}
+  ambientGround: {r: 0.53333336, g: 0.53333336, b: 0.53333336, a: 1}
+  ambientStrength: 0.58
+  fogColor: {r: 0.79607844, g: 0.79607844, b: 0.79607844, a: 1}
+  fogDensity: 0
+  skybox: {fileID: 2100000, guid: 98dbd254b7b7b47d681e30df267e74fd, type: 2}
+  volume: {fileID: 11400000, guid: a64ddd92318834b5990682a775ee0bd5, type: 2}

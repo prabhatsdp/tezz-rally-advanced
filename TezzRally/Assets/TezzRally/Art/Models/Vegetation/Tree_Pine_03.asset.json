@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Tree_Pine_03",
+  "assetName": "Narrow sparse pine",
+  "category": "Vegetation",
+  "sourceBlenderFile": "Blender/Assets/Vegetation/Trees/PineConifers.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png",
+      "rowAndApproximateX": "1 22"
+    },
+    {
+      "file": "References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png",
+      "rowAndApproximateX": "3 8"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vegetation/Tree_Pine_03.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vegetation/Tree_Pine_03.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_03.prefab",
+  "blenderDimensions": {
+    "x": 3.255403518676758,
+    "y": 3.2479336261749268,
+    "z": 10.25
+  },
+  "unityDimensions": {
+    "x": 3.255403518676758,
+    "y": 10.25,
+    "z": 3.2479336261749268
+  },
+  "triangleCount": 944,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Pine_Bark",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Bark.mat"
+    },
+    {
+      "slot": "M_Pine_Needles",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Pine/M_Pine_Needles.mat"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Bark.png",
+    "Blender/Textures/Vegetation/Pine/T_Pine_NeedleCards.png"
+  ],
+  "lodScreenHeights": [
+    0.22,
+    0.093,
+    0.018
+  ],
+  "physics": {
+    "classification": "Static",
+    "collider": "Capsule",
+    "surface": "Wood",
+    "primitive": {
+      "center": {
+        "x": 0,
+        "y": 1.1400000000000001,
+        "z": 0
+      },
+      "height": 2.35,
+      "radius": 0.19
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "aab714b46f6fd38120be0ec06359cf24b783e47df312de0c785d34fa131280ee",
+  "fbxSha256": "204a5c309e0c71673b2a752bd219281e5fabfba91850ddd911d91f6c4d848856"
+}

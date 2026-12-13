@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Vehicle_OffroadBuggy_01",
+  "assetName": "Off-road rally buggy",
+  "category": "Vehicles",
+  "sourceBlenderFile": "Blender/Assets/Vehicles/OffroadBuggy/Vehicle_OffroadBuggy_01.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Low-Poly Off-Road Vehicle Collection.png",
+      "rowAndApproximateX": "3 1\u201319",
+      "slot": 11
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vehicles/Vehicle_OffroadBuggy_01.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vehicles/Vehicle_OffroadBuggy_01.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vehicles/Vehicle_OffroadBuggy_01.prefab",
+  "blenderDimensions": {
+    "x": 2.6619999408721924,
+    "y": 4.225093841552734,
+    "z": 2.551490306854248
+  },
+  "unityDimensions": {
+    "x": 2.6619999408721924,
+    "y": 2.551490306854248,
+    "z": 4.225093841552734
+  },
+  "triangleCount": 12478,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_OffroadBuggy_Alloy",
+      "baseColor": "#CCAD83",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.61,
+        "metallic": 0.46,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Amber",
+      "baseColor": "#D86E2D",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999999999999996,
+        "metallic": 0.12,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Blue",
+      "baseColor": "#4886A0",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.51,
+        "metallic": 0.12,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Cream",
+      "baseColor": "#E8CCA0",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.56,
+        "metallic": 0.12,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Glass",
+      "baseColor": "#66869B2E",
+      "finish": {
+        "surface": "Transparent",
+        "smoothness": 0.78,
+        "metallic": 0.02,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Gold",
+      "baseColor": "#D69836",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.53,
+        "metallic": 0.28,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Headlight",
+      "baseColor": "#FFF0C9",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.71,
+        "metallic": 0.08,
+        "emission": 2.7
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Insert",
+      "baseColor": "#857062",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.14,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Livery",
+      "baseColor": "#FFFFFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5700000000000001,
+        "metallic": 0.12,
+        "emission": 0
+      },
+      "unityBaseTexturePath": "Assets/TezzRally/Art/Textures/Vehicles/T_OffroadBuggy_Livery.png"
+    },
+    {
+      "slot": "M_OffroadBuggy_Marker",
+      "baseColor": "#FF9C28",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.63,
+        "metallic": 0.12,
+        "emission": 1.5
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Reverse",
+      "baseColor": "#E7E4D5",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.64,
+        "metallic": 0.12,
+        "emission": 0.45
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Rubber",
+      "baseColor": "#332F30",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.18000000000000005,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Seat",
+      "baseColor": "#5E4940",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.19999999999999996,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Steel",
+      "baseColor": "#524A48",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.51,
+        "metallic": 0.48,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_TailLight",
+      "baseColor": "#F12719",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.64,
+        "metallic": 0.12,
+        "emission": 1.75
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Tread",
+      "baseColor": "#3B3635",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.19999999999999996,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_OffroadBuggy_Trim",
+      "baseColor": "#282829",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.37,
+        "metallic": 0.1,
+        "emission": 0
+      }
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vehicles/T_OffroadBuggy_Livery.png"
+  ],
+  "lodScreenHeights": [
+    0.2,
+    0.022
+  ],
+  "physics": {
+    "classification": "Vehicle",
+    "collider": "CompoundBox",
+    "surface": "Metal",
+    "mass": 940,
+    "compound": [
+      "COL_Chassis",
+      "COL_Cabin",
+      "COL_Nose",
+      "COL_Tail"
+    ],
+    "vehicle": {
+      "wheelPrefix": "Wheel_",
+      "wheelRadius": 0.495,
+      "suspensionDistance": 0.2,
+      "centerOfMass": {
+        "x": 0,
+        "y": 0.66,
+        "z": -0.05
+      },
+      "beams": [
+        {
+          "lens": "Headlight_Left_Lens",
+          "color": "#FFF1D4",
+          "range": 28,
+          "angle": 43,
+          "intensity": 3
+        },
+        {
+          "lens": "Headlight_Right_Lens",
+          "color": "#FFF1D4",
+          "range": 28,
+          "angle": 43,
+          "intensity": 3
+        },
+        {
+          "lens": "BumperLamp_Left_Lens",
+          "color": "#FFF1D4",
+          "range": 17,
+          "angle": 57,
+          "intensity": 2
+        },
+        {
+          "lens": "BumperLamp_Right_Lens",
+          "color": "#FFF1D4",
+          "range": 17,
+          "angle": 57,
+          "intensity": 2
+        },
+        {
+          "lens": "RoofLamp_Left_Lens",
+          "color": "#FFF1D4",
+          "range": 35,
+          "angle": 36,
+          "intensity": 3
+        },
+        {
+          "lens": "RoofLamp_Center_Lens",
+          "color": "#FFF1D4",
+          "range": 35,
+          "angle": 36,
+          "intensity": 3
+        },
+        {
+          "lens": "RoofLamp_Right_Lens",
+          "color": "#FFF1D4",
+          "range": 35,
+          "angle": 36,
+          "intensity": 3
+        }
+      ]
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "21348d6a86dcd5bb5e52e8e7dad868bc3dc02dc5f2996a9926547d9435a9269a",
+  "fbxSha256": "573d541b451a13e5aba914b47e332dfadc2d1373478435f2f33c3c0248f2852f"
+}

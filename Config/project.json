@@ -1,0 +1,11 @@
+{
+  "name": "TezzRally",
+  "projectDirectory": "TezzRally",
+  "referenceDirectory": "References/Images/Models",
+  "units": "metres",
+  "blenderVersion": "5.3.0",
+  "unityVersion": "6000.6.9f1",
+  "renderPipeline": "URP 17.6.0",
+  "defaultLighting": "GoldenHour",
+  "targets": ["Android", "iOS", "Windows", "macOS", "Linux"]
+}

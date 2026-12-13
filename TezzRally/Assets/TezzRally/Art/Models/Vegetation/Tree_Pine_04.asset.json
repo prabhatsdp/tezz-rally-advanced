@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Tree_Pine_04",
+  "assetName": "Irregular wide pine",
+  "category": "Vegetation",
+  "sourceBlenderFile": "Blender/Assets/Vegetation/Trees/PineConifers.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png",
+      "rowAndApproximateX": "1 28"
+    },
+    {
+      "file": "References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png",
+      "rowAndApproximateX": "3 14"
+    },
+    {
+      "file": "References/Images/Models/Low-Poly Rally Track Asset Kit.png",
+      "rowAndApproximateX": "7 14"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vegetation/Tree_Pine_04.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vegetation/Tree_Pine_04.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_04.prefab",
+  "blenderDimensions": {
+    "x": 5.341274261474609,
+    "y": 4.856684684753418,
+    "z": 7.75
+  },
+  "unityDimensions": {
+    "x": 5.341274261474609,
+    "y": 7.75,
+    "z": 4.856684684753418
+  },
+  "triangleCount": 1104,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Pine_Bark",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Bark.mat"
+    },
+    {
+      "slot": "M_Pine_Needles",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Pine/M_Pine_Needles.mat"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Bark.png",
+    "Blender/Textures/Vegetation/Pine/T_Pine_NeedleCards.png"
+  ],
+  "lodScreenHeights": [
+    0.22,
+    0.093,
+    0.018
+  ],
+  "physics": {
+    "classification": "Static",
+    "collider": "Capsule",
+    "surface": "Wood",
+    "primitive": {
+      "center": {
+        "x": 0,
+        "y": 0.83,
+        "z": 0
+      },
+      "height": 1.73,
+      "radius": 0.22
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "5169f44bfec027a1b48a7ff9696eb9c4461da6f691fcc23a636b2d8d79d5c083",
+  "fbxSha256": "77621e12410463721ea65743e55dad0182a7fc55df152be8f106c3a14c63f5b8"
+}

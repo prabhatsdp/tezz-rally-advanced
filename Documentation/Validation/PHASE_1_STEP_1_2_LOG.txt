@@ -1,0 +1,56 @@
+TEZZ reused unchanged export Tree_Pine_01.
+TEZZ Tree_Pine_01 validated triangle counts [1324, 710, 298]
+TEZZ reused unchanged export Tree_Pine_02.
+TEZZ Tree_Pine_02 validated triangle counts [1324, 710, 298]
+TEZZ reused unchanged export Tree_Pine_03.
+TEZZ Tree_Pine_03 validated triangle counts [1320, 620, 262]
+TEZZ reused unchanged export Tree_Pine_04.
+TEZZ Tree_Pine_04 validated triangle counts [1468, 710, 298]
+TEZZ reused unchanged export Tree_Pine_05.
+TEZZ Tree_Pine_05 validated triangle counts [924, 530, 226]
+TEZZ built Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_01.prefab, LOD0 bounds (6.355, 12.400, 6.254) m.
+TEZZ built Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_02.prefab, LOD0 bounds (5.775, 9.100, 5.664) m.
+TEZZ built Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_03.prefab, LOD0 bounds (3.398, 10.250, 3.300) m.
+TEZZ built Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_04.prefab, LOD0 bounds (5.209, 7.750, 4.922) m.
+TEZZ built Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_05.prefab, LOD0 bounds (2.230, 4.300, 1.903) m.
+TEZZ Tree_Pine_01: 1324/710/298 triangles, (6.36, 12.40, 6.25) m, static Wood capsule.
+TEZZ Tree_Pine_02: 1324/710/298 triangles, (5.77, 9.10, 5.66) m, static Wood capsule.
+TEZZ Tree_Pine_03: 1320/620/262 triangles, (3.40, 10.25, 3.30) m, static Wood capsule.
+TEZZ Tree_Pine_04: 1468/710/298 triangles, (5.21, 7.75, 4.92) m, static Wood capsule.
+TEZZ Tree_Pine_05: 924/530/226 triangles, (2.23, 4.30, 1.90) m, static Wood capsule.
+TEZZ Tree_Pine_01_DarkForest reuses all 6 base meshes and overrides foliage across its LODs.
+TEZZ Tree_Pine_02_Olive reuses all 6 base meshes and overrides foliage across its LODs.
+TEZZ Pine and conifer prefab validation passed.
+TEZZ flat showcase: 17 linked vegetation prefabs, one plane, no terrain.
+TEZZ Play Mode verified the flat plane and all 17 static trunk colliders.
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_01.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_02.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_03.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_04.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_05.prefab
+TEZZ flat showcase: 17 linked vegetation prefabs, one plane, no terrain.
+TEZZ Broadleaf prefab validation passed.
+References/Images/Models/Low-Poly Rally Asset Library Sheet.png: OK
+References/Images/Models/Low-Poly Rally Buildings and Props Asset Sheet.png: OK
+References/Images/Models/Low-Poly Rally Track Asset Kit.png: OK
+References/Images/Models/Low-Poly Rocks and Terrain Modules.png: OK
+References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png: OK
+References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png: OK
+
+Step 1.2 foliage silhouette revision
+TEZZ matched 15 unchanged trunk meshes and 35 retained foliage mesh and material links.
+TEZZ Tree_Pine_01 LOD peak heights: 12.40 m, 12.40 m, 12.40 m
+TEZZ Tree_Pine_02 LOD peak heights: 9.10 m, 9.10 m, 9.10 m
+TEZZ Tree_Pine_03 LOD peak heights: 10.25 m, 10.25 m, 10.25 m
+TEZZ Tree_Pine_04 LOD peak heights: 7.75 m, 7.75 m, 7.75 m
+TEZZ Tree_Pine_05 LOD peak heights: 4.30 m, 4.30 m, 4.30 m
+TEZZ Tree_Pine_01: 1340/644/190 triangles, (6.80, 12.40, 5.83) m, static Wood capsule.
+TEZZ Tree_Pine_02: 1480/716/198 triangles, (5.84, 9.10, 5.54) m, static Wood capsule.
+TEZZ Tree_Pine_03: 1156/476/154 triangles, (3.26, 10.25, 3.25) m, static Wood capsule.
+TEZZ Tree_Pine_04: 1488/632/186 triangles, (5.34, 7.75, 4.86) m, static Wood capsule.
+TEZZ Tree_Pine_05: 880/416/138 triangles, (2.16, 4.30, 1.93) m, static Wood capsule.
+TEZZ Tree_Pine_01_DarkForest reuses all 6 base meshes and overrides foliage across its LODs.
+TEZZ Tree_Pine_02_Olive reuses all 6 base meshes and overrides foliage across its LODs.
+TEZZ Pine and conifer prefab validation passed.
+TEZZ flat showcase: 17 linked vegetation prefabs, one plane, no terrain.
+TEZZ Play Mode verified the flat plane and all 17 static trunk colliders.

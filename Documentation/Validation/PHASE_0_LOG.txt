@@ -1,0 +1,26 @@
+TEZZ reopened AssetTemplate.blend: Neutral default, five profiles, metric stage and clean source/export collections.
+TEZZ reopened ShowcaseTemplate.blend: GoldenHour default, five profiles, metric stage and clean source/export collections.
+TEZZ reused unchanged export AxisGauge.
+TEZZ export AxisGauge: 12 LOD0 triangles, Blender m (2.0, 5.0, 3.0)
+TEZZ built Assets/TezzRally/Prefabs/PipelineTest/AxisGauge.prefab, LOD0 bounds (2.000, 3.000, 5.000) m.
+TEZZ gauge passed dimensions, signed orientation, UV values, normal directions, material slots, prefab, collider and Rigidbody.
+TEZZ optional static trunk capsule passed dimensions, layer, and no Rigidbody.
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/PipelineTest/AxisGauge.prefab
+TEZZ target module StandaloneOSX: True
+TEZZ target module Android: True
+TEZZ target module iOS: True
+TEZZ target module StandaloneWindows64: False
+TEZZ target module StandaloneLinux64: False
+TEZZ applied lighting profile GoldenHour.
+TEZZ applied lighting profile ClearDay.
+TEZZ applied lighting profile Overcast.
+TEZZ applied lighting profile Sunset.
+TEZZ applied lighting profile Neutral.
+TEZZ Phase 0 validation passed. Showcase scene was not saved by validation.
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
+References/Images/Models/Low-Poly Rally Asset Library Sheet.png: OK
+References/Images/Models/Low-Poly Rally Buildings and Props Asset Sheet.png: OK
+References/Images/Models/Low-Poly Rally Track Asset Kit.png: OK
+References/Images/Models/Low-Poly Rocks and Terrain Modules.png: OK
+References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png: OK
+References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png: OK

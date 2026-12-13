@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2920960095300027421
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2579367833204440767, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6017748666396637994, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: m_Name
+      value: Tree_Broadleaf_02_LightGreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 6029630215237503817, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 874ff11de576d47b99bed24ccb338c85, type: 2}
+    - target: {fileID: 6385581066563694614, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eb1e0c266f61448b1a662d5da7472666, type: 2}
+    - target: {fileID: 6688344930445154561, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 874ff11de576d47b99bed24ccb338c85, type: 2}
+    - target: {fileID: 6847468421058435016, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 874ff11de576d47b99bed24ccb338c85, type: 2}
+    - target: {fileID: 7234659985157289155, guid: 8cf098082f547440c986adbef931b93f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: eb1e0c266f61448b1a662d5da7472666, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8cf098082f547440c986adbef931b93f, type: 3}

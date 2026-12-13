@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Tree_Pine_02",
+  "assetName": "Medium wide pine",
+  "category": "Vegetation",
+  "sourceBlenderFile": "Blender/Assets/Vegetation/Trees/PineConifers.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png",
+      "rowAndApproximateX": "1 15"
+    },
+    {
+      "file": "References/Images/Models/Low-Poly Rally Asset Library Sheet.png",
+      "rowAndApproximateX": "2 10"
+    },
+    {
+      "file": "References/Images/Models/Low-Poly Rally Track Asset Kit.png",
+      "rowAndApproximateX": "7 9"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vegetation/Tree_Pine_02.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vegetation/Tree_Pine_02.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_02.prefab",
+  "blenderDimensions": {
+    "x": 5.83860969543457,
+    "y": 5.542363166809082,
+    "z": 9.100000381469727
+  },
+  "unityDimensions": {
+    "x": 5.83860969543457,
+    "y": 9.100000381469727,
+    "z": 5.542363166809082
+  },
+  "triangleCount": 896,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Pine_Bark",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Bark.mat"
+    },
+    {
+      "slot": "M_Pine_Needles",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Pine/M_Pine_Needles.mat"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Bark.png",
+    "Blender/Textures/Vegetation/Pine/T_Pine_NeedleCards.png"
+  ],
+  "lodScreenHeights": [
+    0.22,
+    0.093,
+    0.018
+  ],
+  "physics": {
+    "classification": "Static",
+    "collider": "Capsule",
+    "surface": "Wood",
+    "primitive": {
+      "center": {
+        "x": 0,
+        "y": 0.845,
+        "z": 0
+      },
+      "height": 1.76,
+      "radius": 0.24
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "65a970ec0facc2ce03931d0235e0515d37626363a0c8cc3e71e61ecc7a6a229e",
+  "fbxSha256": "0732c799ca3b760e0b49e47b0db81623dc30bc479a80ce8ab9cbf46cf39f95c0"
+}

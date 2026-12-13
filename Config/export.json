@@ -1,0 +1,12 @@
+{
+  "format": "FBX",
+  "globalScale": 1.0,
+  "axisForward": "-Z",
+  "axisUp": "Y",
+  "unitScale": "FBX_SCALE_UNITS",
+  "bakeSpaceTransform": false,
+  "exportRoot": "Blender/Exports",
+  "unityModelRoot": "Assets/TezzRally/Art/Models",
+  "unityPrefabRoot": "Assets/TezzRally/Prefabs",
+  "manifestSchema": 1
+}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82b0199ddc7e846d69f5fb166f280039, type: 3}
+  m_Name: Musafir_Formula
+  m_EditorClassIdentifier: Assembly-CSharp::TezzRally.MusafirVehiclePreset
+  displayName: Formula-style
+  mass: 790
+  centerOfMass: {x: 0, y: 0.37, z: -0.07}
+  frontWeight: 0.45
+  bumpTravel: 0.059
+  droopTravel: 0.075
+  springRate: 62000
+  compressionDamping: 4750
+  reboundDamping: 5200
+  minimumGroundDot: 0.32
+  lowSpeedSteer: 20
+  highSpeedSteer: 3.7
+  fullSteeringReductionSpeed: 38
+  steeringResponse: 6
+  frontBrakeBias: 0.58
+  brakeForce: 20500
+  handbrakeForce: 0
+  handbrakeSideGrip: 0.56
+  driveAxles: 2
+  driveForce: 15000
+  forwardSpeed: 63
+  reverseSpeed: 4.5
+  lateralStiffness: 7400
+  downforceAt100Kph: 2400

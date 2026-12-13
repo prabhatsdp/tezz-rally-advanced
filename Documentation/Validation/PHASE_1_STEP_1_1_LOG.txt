@@ -1,0 +1,44 @@
+TEZZ reused unchanged export Tree_Broadleaf_01.
+TEZZ Tree_Broadleaf_01 validated triangle counts [2336, 934, 446]
+TEZZ reused unchanged export Tree_Broadleaf_02.
+TEZZ Tree_Broadleaf_02 validated triangle counts [2336, 934, 466]
+TEZZ reused unchanged export Tree_Broadleaf_03.
+TEZZ Tree_Broadleaf_03 validated triangle counts [1850, 750, 386]
+TEZZ reused unchanged export Tree_Broadleaf_04.
+TEZZ Tree_Broadleaf_04 validated triangle counts [1850, 750, 346]
+TEZZ reused unchanged export Tree_Broadleaf_05.
+TEZZ Tree_Broadleaf_05 validated triangle counts [886, 520, 266]
+TEZZ reused unchanged export Tree_Broadleaf_06.
+TEZZ Tree_Broadleaf_06 validated triangle counts [886, 500, 266]
+TEZZ Tree_Broadleaf_01 removed 1 automatically imported LOD groups.
+TEZZ Tree_Broadleaf_02 removed 1 automatically imported LOD groups.
+TEZZ Tree_Broadleaf_03 removed 1 automatically imported LOD groups.
+TEZZ Tree_Broadleaf_04 removed 1 automatically imported LOD groups.
+TEZZ Tree_Broadleaf_05 removed 1 automatically imported LOD groups.
+TEZZ Tree_Broadleaf_06 removed 1 automatically imported LOD groups.
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_01.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_02.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_03.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_04.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_05.prefab
+TEZZ preserved existing prefab Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_06.prefab
+TEZZ preserved existing Assets/TezzRally/Scenes/Showcases/Vegetation/Showcase_01_BroadleafTrees.unity
+TEZZ Tree_Broadleaf_01 LODs 2336/934/446, (11.37, 10.60, 8.30) m, static Wood trunk r=0.31, h=2.95
+TEZZ Tree_Broadleaf_02 LODs 2336/934/466, (8.05, 8.40, 6.33) m, static Wood trunk r=0.28, h=2.46
+TEZZ Tree_Broadleaf_03 LODs 1850/750/386, (5.78, 9.50, 4.91) m, static Wood trunk r=0.21, h=3.15
+TEZZ Tree_Broadleaf_04 LODs 1850/750/346, (7.30, 6.90, 4.88) m, static Wood trunk r=0.21, h=1.96
+TEZZ Tree_Broadleaf_05 LODs 886/520/266, (3.52, 4.80, 2.72) m, static Wood trunk r=0.13, h=1.58
+TEZZ Tree_Broadleaf_06 LODs 886/500/266, (3.47, 4.05, 2.31) m, static Wood trunk r=0.11, h=1.19
+TEZZ Tree_Broadleaf_01_DarkGreen reuses all 8 base meshes.
+TEZZ Tree_Broadleaf_01_LightGreen reuses all 8 base meshes.
+TEZZ Tree_Broadleaf_02_LightGreen reuses all 8 base meshes.
+TEZZ Tree_Broadleaf_03_MossGreen reuses all 8 base meshes.
+TEZZ broadleaf prefab, texture, LOD, collision and showcase validation passed.
+TEZZ Play Mode raycast verified all 32 static trunks and meadow collision.
+TEZZ Phase 0 validation passed. Showcase scene was not saved by validation.
+References/Images/Models/Low-Poly Rally Asset Library Sheet.png: OK
+References/Images/Models/Low-Poly Rally Buildings and Props Asset Sheet.png: OK
+References/Images/Models/Low-Poly Rally Track Asset Kit.png: OK
+References/Images/Models/Low-Poly Rocks and Terrain Modules.png: OK
+References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png: OK
+References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png: OK

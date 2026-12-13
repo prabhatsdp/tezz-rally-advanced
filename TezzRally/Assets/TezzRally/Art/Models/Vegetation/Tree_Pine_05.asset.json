@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Tree_Pine_05",
+  "assetName": "Juvenile pine",
+  "category": "Vegetation",
+  "sourceBlenderFile": "Blender/Assets/Vegetation/Trees/PineConifers.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png",
+      "rowAndApproximateX": "1 32"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vegetation/Tree_Pine_05.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vegetation/Tree_Pine_05.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_05.prefab",
+  "blenderDimensions": {
+    "x": 2.1646206378936768,
+    "y": 1.9252822399139404,
+    "z": 4.300000190734863
+  },
+  "unityDimensions": {
+    "x": 2.1646206378936768,
+    "y": 4.300000190734863,
+    "z": 1.9252822399139404
+  },
+  "triangleCount": 680,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Pine_Bark",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Bark.mat"
+    },
+    {
+      "slot": "M_Pine_Needles",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Pine/M_Pine_Needles.mat"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Bark.png",
+    "Blender/Textures/Vegetation/Pine/T_Pine_NeedleCards.png"
+  ],
+  "lodScreenHeights": [
+    0.22,
+    0.093,
+    0.018
+  ],
+  "physics": {
+    "classification": "Static",
+    "collider": "Capsule",
+    "surface": "Wood",
+    "primitive": {
+      "center": {
+        "x": 0,
+        "y": 0.4,
+        "z": 0
+      },
+      "height": 0.87,
+      "radius": 0.11
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "b88615eced9c640d3f00ddfed7474f8b9f89946ab5e7c55705f6ed602d1bf491",
+  "fbxSha256": "87572d1d34b8211123039c0d568c74526a28a0da9ac834d24147f2729a3790ad"
+}

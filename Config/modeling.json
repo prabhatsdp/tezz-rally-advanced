@@ -1,0 +1,17 @@
+{
+  "unitsPerMetre": 1,
+  "blenderUp": "+Z",
+  "blenderAuthoringForward": "+Y",
+  "unityUp": "+Y",
+  "unityForward": "+Z",
+  "lod0Triangles": {
+    "broadleafLarge": [800,2500], "broadleafSmall": [300,900], "pine": [400,1500],
+    "blossom": [800,2000], "bush": [100,500], "hedge": [150,600], "grass": [4,40],
+    "flower": [20,100], "pebble": [8,30], "stoneSmall": [20,80], "rockMedium": [60,200],
+    "boulder": [100,400], "cliff": [300,1500], "house": [300,1500], "farmhouse": [500,2000],
+    "barn": [200,800], "sign": [20,100], "fence": [40,150], "cone": [24,80],
+    "signal": [100,400], "bridge": [500,2000], "tent": [100,500], "carIncludingWheels": [2500,6000]
+  },
+  "lodTriangleRatios": {"lod1": [0.5,0.6], "lod2": [0.15,0.3]},
+  "collections": ["SOURCE_ASSETS","EXPORT_ASSETS","LOD_VARIANTS","COLLIDER_PROXIES","SHOWCASE","LIGHTING","CAMERAS","REFERENCES"]
+}

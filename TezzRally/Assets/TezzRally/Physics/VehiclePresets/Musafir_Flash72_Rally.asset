@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82b0199ddc7e846d69f5fb166f280039, type: 3}
+  m_Name: Musafir_Flash72_Rally
+  m_EditorClassIdentifier: Assembly-CSharp::TezzRally.MusafirVehiclePreset
+  displayName: Rally
+  mass: 1120
+  centerOfMass: {x: 0, y: 0.56, z: 0.035}
+  frontWeight: 0.51
+  bumpTravel: 0.16
+  droopTravel: 0.17
+  springRate: 27000
+  compressionDamping: 2600
+  reboundDamping: 3000
+  minimumGroundDot: 0.32
+  lowSpeedSteer: 32
+  highSpeedSteer: 13
+  fullSteeringReductionSpeed: 18
+  steeringResponse: 0.9
+  frontBrakeBias: 0.64
+  brakeForce: 15500
+  handbrakeForce: 7000
+  handbrakeSideGrip: 0.56
+  driveAxles: 0
+  driveForce: 9600
+  forwardSpeed: 26
+  reverseSpeed: 7
+  lateralStiffness: 3300
+  downforceAt100Kph: 0

@@ -1,0 +1,15 @@
+{
+  "trees": [
+    {"id":"Tree_Pine_01","label":"Tall layered","capsuleRadius":0.29,"capsuleHeight":2.46},
+    {"id":"Tree_Pine_02","label":"Medium wide","capsuleRadius":0.24,"capsuleHeight":1.76},
+    {"id":"Tree_Pine_03","label":"Narrow sparse","capsuleRadius":0.19,"capsuleHeight":2.35},
+    {"id":"Tree_Pine_04","label":"Irregular wide","capsuleRadius":0.22,"capsuleHeight":1.73},
+    {"id":"Tree_Pine_05","label":"Juvenile","capsuleRadius":0.11,"capsuleHeight":0.87}
+  ],
+  "needleColor":"#78935B",
+  "variants": [
+    {"id":"Tree_Pine_01_DarkForest","baseId":"Tree_Pine_01","label":"01 Dark forest","needleColor":"#426755"},
+    {"id":"Tree_Pine_02_Olive","baseId":"Tree_Pine_02","label":"02 Olive","needleColor":"#89904F"}
+  ],
+  "lodScreenHeights": [0.22, 0.093, 0.018]
+}

@@ -1,0 +1,18 @@
+{
+  "trees": [
+    {"id":"Tree_Broadleaf_01","label":"Spreading","capsuleRadius":0.31,"capsuleHeight":2.95},
+    {"id":"Tree_Broadleaf_02","label":"Rounded","capsuleRadius":0.28,"capsuleHeight":2.46},
+    {"id":"Tree_Broadleaf_03","label":"Narrow","capsuleRadius":0.21,"capsuleHeight":3.15},
+    {"id":"Tree_Broadleaf_04","label":"Asymmetric","capsuleRadius":0.21,"capsuleHeight":1.96},
+    {"id":"Tree_Broadleaf_05","label":"Young","capsuleRadius":0.13,"capsuleHeight":1.58},
+    {"id":"Tree_Broadleaf_06","label":"Sparse","capsuleRadius":0.11,"capsuleHeight":1.19}
+  ],
+  "baseColors": {"bark":"#A78264","crown":"#A4B65D","spray":"#ADC265"},
+  "variants": [
+    {"id":"Tree_Broadleaf_01_DarkGreen","baseId":"Tree_Broadleaf_01","label":"01 Dark green","crown":"#647F4D","spray":"#769653"},
+    {"id":"Tree_Broadleaf_01_LightGreen","baseId":"Tree_Broadleaf_01","label":"01 Light green","crown":"#BEC670","spray":"#CAD77B"},
+    {"id":"Tree_Broadleaf_02_LightGreen","baseId":"Tree_Broadleaf_02","label":"02 Light green","crown":"#BEC670","spray":"#CAD77B"},
+    {"id":"Tree_Broadleaf_03_MossGreen","baseId":"Tree_Broadleaf_03","label":"03 Moss green","crown":"#88974F","spray":"#99AB56"}
+  ],
+  "lodScreenHeights": [0.22, 0.093, 0.018]
+}

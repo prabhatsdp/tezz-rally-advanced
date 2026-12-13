@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Flash72_Livery_Default
+  m_Shader: {fileID: 4800000, guid: dfa874b1bf9ae4ce2ae3d54fb52dc1b8, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 58d54e61195184cfeb3ca2b660c8a7a1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PaintMaskA:
+        m_Texture: {fileID: 2800000, guid: 2236b5e137ed0442f9bc11061451ccec, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PaintMaskB:
+        m_Texture: {fileID: 2800000, guid: 9ef4f7ae857bb45eca396ef8888330d4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _Metallic: 0.08
+    - _Smoothness: 0.51
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _PaintDelta0: {r: 0, g: 0, b: 0, a: 0}
+    - _PaintDelta1: {r: 0, g: 0, b: 0, a: 0}
+    - _PaintDelta2: {r: 0, g: 0, b: 0, a: 0}
+    - _PaintDelta3: {r: 0, g: 0, b: 0, a: 0}
+    - _PaintDelta4: {r: 0, g: 0, b: 0, a: 0}
+    - _PaintDelta5: {r: 0, g: 0, b: 0, a: 0}
+    - _PaintDelta6: {r: 0, g: 0, b: 0, a: 0}
+    - _PaintDelta7: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

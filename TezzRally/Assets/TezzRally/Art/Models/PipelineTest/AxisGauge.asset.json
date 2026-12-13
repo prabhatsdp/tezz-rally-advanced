@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "assetId": "AxisGauge",
+  "assetName": "Phase 0 test gauge",
+  "category": "PipelineTest",
+  "sourceBlenderFile": "Blender/Tests/Pipeline/AxisGauge.blend",
+  "references": [],
+  "exportedFile": "Blender/Exports/PipelineTest/AxisGauge.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/PipelineTest/AxisGauge.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/PipelineTest/AxisGauge.prefab",
+  "blenderDimensions": {
+    "x": 2.0,
+    "y": 5.0,
+    "z": 3.0
+  },
+  "unityDimensions": {
+    "x": 2.0,
+    "y": 3.0,
+    "z": 5.0
+  },
+  "triangleCount": 12,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_GaugeBody",
+      "baseColor": "#84989A"
+    },
+    {
+      "slot": "M_GaugeForward",
+      "baseColor": "#E18959"
+    }
+  ],
+  "textureDependencies": [],
+  "lodScreenHeights": [],
+  "physics": {
+    "classification": "Dynamic",
+    "collider": "Box",
+    "surface": "Wood",
+    "mass": 8
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "18c557eeea245c17e17fb16d6fef465fae5cd637c2f44cb9f571fa6daeb24215",
+  "fbxSha256": "1dea6ff53d978acd2ae15ce457a11971604e37b854ea71e5297a77837821307b"
+}

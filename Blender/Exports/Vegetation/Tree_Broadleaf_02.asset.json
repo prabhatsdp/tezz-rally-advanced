@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Tree_Broadleaf_02",
+  "assetName": "Rounded broadleaf",
+  "category": "Vegetation",
+  "sourceBlenderFile": "Blender/Assets/Vegetation/Trees/BroadleafTrees.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png",
+      "rowAndApproximateX": "1 52"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vegetation/Tree_Broadleaf_02.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vegetation/Tree_Broadleaf_02.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_02.prefab",
+  "blenderDimensions": {
+    "x": 8.052217483520508,
+    "y": 6.327059745788574,
+    "z": 8.399999618530273
+  },
+  "unityDimensions": {
+    "x": 8.052217483520508,
+    "y": 8.399999618530273,
+    "z": 6.327059745788574
+  },
+  "triangleCount": 1816,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Broadleaf_Bark",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Bark.mat"
+    },
+    {
+      "slot": "M_Broadleaf_Crown",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Crown.mat"
+    },
+    {
+      "slot": "M_Broadleaf_Spray",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Spray.mat"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Bark.png",
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Spray.png"
+  ],
+  "lodScreenHeights": [
+    0.22,
+    0.093,
+    0.018
+  ],
+  "physics": {
+    "classification": "Static",
+    "collider": "Capsule",
+    "surface": "Wood",
+    "primitive": {
+      "center": {
+        "x": 0,
+        "y": 1.195,
+        "z": 0
+      },
+      "height": 2.46,
+      "radius": 0.28
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "f44b3e037710f35f354bce3f5800c69e0a87ef209355fb4d5b10f05e4c68a5f7",
+  "fbxSha256": "1e1cde219f3320b288ee9c3dc4866a880e398eedd936eba83c90d7fba69dea9c"
+}

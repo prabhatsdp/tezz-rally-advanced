@@ -1,0 +1,23 @@
+/tmp/tezzrally-foliage-cards/BroadleafTrees-source-check.log:TEZZ BroadleafTrees.blend: 18 trunk/branch meshes unchanged; 30 sole-card canopy meshes; 80 retained source and variant links.
+/tmp/tezzrally-foliage-cards/PineConifers-source-check.log:TEZZ PineConifers.blend: 15 trunk/branch meshes unchanged; 15 sole-card canopy meshes; 37 retained source and variant links.
+TEZZ Tree_Broadleaf_01: 1816/622/316 triangles, (11.37, 10.60, 8.30) m, static Wood capsule.
+TEZZ Tree_Broadleaf_02: 1816/622/336 triangles, (8.05, 8.40, 6.33) m, static Wood capsule.
+TEZZ Tree_Broadleaf_03: 1450/510/286 triangles, (5.78, 9.50, 4.91) m, static Wood capsule.
+TEZZ Tree_Broadleaf_04: 1450/510/246 triangles, (7.30, 6.90, 4.88) m, static Wood capsule.
+TEZZ Tree_Broadleaf_05: 858/352/196 triangles, (3.52, 4.80, 2.72) m, static Wood capsule.
+TEZZ Tree_Broadleaf_06: 858/332/196 triangles, (3.47, 4.05, 2.31) m, static Wood capsule.
+TEZZ Tree_Broadleaf_01_DarkGreen reuses all 8 base meshes and overrides foliage across its LODs.
+TEZZ Tree_Broadleaf_01_LightGreen reuses all 8 base meshes and overrides foliage across its LODs.
+TEZZ Tree_Broadleaf_02_LightGreen reuses all 8 base meshes and overrides foliage across its LODs.
+TEZZ Tree_Broadleaf_03_MossGreen reuses all 8 base meshes and overrides foliage across its LODs.
+TEZZ Tree_Pine_01: 896/318/186 triangles, (6.80, 12.40, 5.83) m, static Wood capsule.
+TEZZ Tree_Pine_02: 896/318/186 triangles, (5.84, 9.10, 5.54) m, static Wood capsule.
+TEZZ Tree_Pine_03: 944/284/166 triangles, (3.26, 10.25, 3.25) m, static Wood capsule.
+TEZZ Tree_Pine_04: 1104/318/186 triangles, (5.34, 7.75, 4.86) m, static Wood capsule.
+TEZZ Tree_Pine_05: 680/250/146 triangles, (2.16, 4.30, 1.93) m, static Wood capsule.
+TEZZ Tree_Pine_01_DarkForest reuses all 6 base meshes and overrides foliage across its LODs.
+TEZZ Tree_Pine_02_Olive reuses all 6 base meshes and overrides foliage across its LODs.
+TEZZ Broadleaf prefab validation passed.
+TEZZ Pine and conifer prefab validation passed.
+TEZZ flat showcase: 17 linked vegetation prefabs, one plane, no terrain.
+TEZZ Play Mode verified the flat plane and all 17 static trunk colliders.

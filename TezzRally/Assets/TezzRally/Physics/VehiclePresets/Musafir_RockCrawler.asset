@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82b0199ddc7e846d69f5fb166f280039, type: 3}
+  m_Name: Musafir_RockCrawler
+  m_EditorClassIdentifier: Assembly-CSharp::TezzRally.MusafirVehiclePreset
+  displayName: Off-road / Rock Crawler
+  mass: 1470
+  centerOfMass: {x: 0, y: 0.51, z: 0.05}
+  frontWeight: 0.52
+  bumpTravel: 0.23
+  droopTravel: 0.26
+  springRate: 23500
+  compressionDamping: 2450
+  reboundDamping: 3200
+  minimumGroundDot: 0.27
+  lowSpeedSteer: 31
+  highSpeedSteer: 17
+  fullSteeringReductionSpeed: 9
+  steeringResponse: 2.7
+  frontBrakeBias: 0.64
+  brakeForce: 16300
+  handbrakeForce: 7000
+  handbrakeSideGrip: 0.56
+  driveAxles: 3
+  driveForce: 11500
+  forwardSpeed: 9
+  reverseSpeed: 4
+  lateralStiffness: 4300
+  downforceAt100Kph: 0

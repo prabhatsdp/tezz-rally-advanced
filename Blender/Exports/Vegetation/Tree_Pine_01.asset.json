@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Tree_Pine_01",
+  "assetName": "Tall layered pine",
+  "category": "Vegetation",
+  "sourceBlenderFile": "Blender/Assets/Vegetation/Trees/PineConifers.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png",
+      "rowAndApproximateX": "1 7"
+    },
+    {
+      "file": "References/Images/Models/Low-Poly Rally Asset Library Sheet.png",
+      "rowAndApproximateX": "2 4"
+    },
+    {
+      "file": "References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png",
+      "rowAndApproximateX": "3 3"
+    },
+    {
+      "file": "References/Images/Models/Low-Poly Rally Track Asset Kit.png",
+      "rowAndApproximateX": "7 4"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vegetation/Tree_Pine_01.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vegetation/Tree_Pine_01.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vegetation/Tree_Pine_01.prefab",
+  "blenderDimensions": {
+    "x": 6.795567035675049,
+    "y": 5.830996513366699,
+    "z": 12.399999618530273
+  },
+  "unityDimensions": {
+    "x": 6.795567035675049,
+    "y": 12.399999618530273,
+    "z": 5.830996513366699
+  },
+  "triangleCount": 896,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Pine_Bark",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Bark.mat"
+    },
+    {
+      "slot": "M_Pine_Needles",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Pine/M_Pine_Needles.mat"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Bark.png",
+    "Blender/Textures/Vegetation/Pine/T_Pine_NeedleCards.png"
+  ],
+  "lodScreenHeights": [
+    0.22,
+    0.093,
+    0.018
+  ],
+  "physics": {
+    "classification": "Static",
+    "collider": "Capsule",
+    "surface": "Wood",
+    "primitive": {
+      "center": {
+        "x": 0,
+        "y": 1.195,
+        "z": 0
+      },
+      "height": 2.46,
+      "radius": 0.29
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "7fddc5a572f60b3b2818f99c53488456f6d1cbf7b5996311ec49534882f2ce40",
+  "fbxSha256": "031926b4d075c01eb71def3b7d1dbf2d17ddf0688c28a4a582e341accc18d4f4"
+}

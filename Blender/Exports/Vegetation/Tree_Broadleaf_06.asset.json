@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Tree_Broadleaf_06",
+  "assetName": "Sparse broadleaf",
+  "category": "Vegetation",
+  "sourceBlenderFile": "Blender/Assets/Vegetation/Trees/BroadleafTrees.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Low-Poly Rally Track Asset Kit.png",
+      "rowAndApproximateX": "7 19"
+    },
+    {
+      "file": "References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png",
+      "rowAndApproximateX": "3 54"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vegetation/Tree_Broadleaf_06.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vegetation/Tree_Broadleaf_06.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vegetation/Tree_Broadleaf_06.prefab",
+  "blenderDimensions": {
+    "x": 3.4699525833129883,
+    "y": 2.3094518184661865,
+    "z": 4.050000190734863
+  },
+  "unityDimensions": {
+    "x": 3.4699525833129883,
+    "y": 4.050000190734863,
+    "z": 2.3094518184661865
+  },
+  "triangleCount": 858,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Broadleaf_Bark",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Bark.mat"
+    },
+    {
+      "slot": "M_Broadleaf_Crown",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Crown.mat"
+    },
+    {
+      "slot": "M_Broadleaf_Spray",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vegetation/Broadleaf/M_Broadleaf_Spray.mat"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Bark.png",
+    "Blender/Textures/Vegetation/Broadleaf/T_Broadleaf_Spray.png"
+  ],
+  "lodScreenHeights": [
+    0.22,
+    0.093,
+    0.018
+  ],
+  "physics": {
+    "classification": "Static",
+    "collider": "Capsule",
+    "surface": "Wood",
+    "primitive": {
+      "center": {
+        "x": 0,
+        "y": 0.5599999999999999,
+        "z": 0
+      },
+      "height": 1.19,
+      "radius": 0.11
+    }
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "c436a4fbdb202de039f8391dee9c7f68df6dac3ed07ad77e6d5902d66e899015",
+  "fbxSha256": "77e701707e05c877d6355b9a5ec9338778b5a0f50460400f09323c80649b2a67"
+}

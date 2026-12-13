@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Vehicle_Flash72_01_Blue",
+  "assetName": "Flash 72 (Blue)",
+  "category": "Vehicles",
+  "sourceBlenderFile": "Blender/Assets/Vehicles/Flash72/Liveries/ClearGlass/Vehicle_Flash72_01_Livery_Blue_ClearGlass.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Flash 72 and Pulse 27 Reference Sheet.png",
+      "rowAndApproximateX": "Flash 72, upper row"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vehicles/Vehicle_Flash72_01_Blue.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vehicles/Vehicle_Flash72_01_Blue.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vehicles/Vehicle_Flash72_01_Blue.prefab",
+  "blenderDimensions": {
+    "x": 1.9100000858306885,
+    "y": 4.199999809265137,
+    "z": 1.983900785446167
+  },
+  "unityDimensions": {
+    "x": 1.9100000858306885,
+    "y": 1.983900785446167,
+    "z": 4.199999809265137
+  },
+  "triangleCount": 41268,
+  "requireUv": false,
+  "materials": [
+    {
+      "slot": "M_Flash72_Bed",
+      "baseColor": "#353337ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.3100000023841858,
+        "metallic": 0.11999999731779099,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Body",
+      "baseColor": "#449fdbff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5900000035762787,
+        "metallic": 0.07999999821186066,
+        "emission": 0.0
+      },
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash72/M_Flash72_Body_Blue.mat"
+    },
+    {
+      "slot": "M_Flash72_Bumper",
+      "baseColor": "#2b2e37ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.4300000071525574,
+        "metallic": 0.11999999731779099,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Cab_Bolster",
+      "baseColor": "#51474aff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.2799999713897705,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Cab_Cloth",
+      "baseColor": "#74685cff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.1600000262260437,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Cab_Dash",
+      "baseColor": "#43434aff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.32999998331069946,
+        "metallic": 0.009999999776482582,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Cab_Floor",
+      "baseColor": "#29292dff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.17000001668930054,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Cab_Gauge",
+      "baseColor": "#1f242aff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.48000001907348633,
+        "metallic": 0.019999999552965164,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Cab_Mark",
+      "baseColor": "#d8c4a6ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.05999999865889549,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Cab_Metal",
+      "baseColor": "#9e8d7bff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.550000011920929,
+        "metallic": 0.3799999952316284,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Cab_Trim",
+      "baseColor": "#5b5550ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.07999999821186066,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Flare",
+      "baseColor": "#364653ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.4700000286102295,
+        "metallic": 0.05000000074505806,
+        "emission": 0.0
+      },
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash72/M_Flash72_Flare_Blue.mat"
+    },
+    {
+      "slot": "M_Flash72_Glass_Clear",
+      "baseColor": "#d6e7f31c",
+      "finish": {
+        "surface": "Transparent",
+        "smoothness": 0.83,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash72_Glass_Opaque",
+      "baseColor": "#101621ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6500000059604645,
+        "metallic": 0.019999999552965164,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Grille",
+      "baseColor": "#1d1f24ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.3999999761581421,
+        "metallic": 0.11999999731779099,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Lamp_Aux",
+      "baseColor": "#eace9dff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.7100000083446503,
+        "metallic": 0.05999999865889549,
+        "emission": 3.9000000953674316
+      }
+    },
+    {
+      "slot": "M_Flash72_Lamp_Head",
+      "baseColor": "#f4e3bbff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.699999988079071,
+        "metallic": 0.05000000074505806,
+        "emission": 3.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Lamp_Marker",
+      "baseColor": "#df862eff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5999999940395355,
+        "metallic": 0.03999999910593033,
+        "emission": 0.699999988079071
+      }
+    },
+    {
+      "slot": "M_Flash72_Lamp_Stop",
+      "baseColor": "#d4422aff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6899999976158142,
+        "metallic": 0.03999999910593033,
+        "emission": 0.8500000238418579
+      }
+    },
+    {
+      "slot": "M_Flash72_Lamp_Tail",
+      "baseColor": "#a52b24ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6299999952316284,
+        "metallic": 0.07000000029802322,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Livery_Blue",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash72/M_Flash72_Livery_Blue.mat"
+    },
+    {
+      "slot": "M_Flash72_Rim",
+      "baseColor": "#414149ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5699999928474426,
+        "metallic": 0.33000001311302185,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_RimLip",
+      "baseColor": "#bbb0a0ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6200000047683716,
+        "metallic": 0.44999998807907104,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Seal",
+      "baseColor": "#21232aff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.3500000238418579,
+        "metallic": 0.029999999329447746,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Skid",
+      "baseColor": "#b4a28fff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5399999916553497,
+        "metallic": 0.3799999952316284,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Steel",
+      "baseColor": "#504c4bff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.49000000953674316,
+        "metallic": 0.3799999952316284,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Tire",
+      "baseColor": "#242328ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.20999997854232788,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Tow",
+      "baseColor": "#b4502dff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5099999904632568,
+        "metallic": 0.20999999344348907,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash72_Tread",
+      "baseColor": "#2b292eff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.2200000286102295,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vehicles/Flash72/T_Flash72_Livery_Blue.png"
+  ],
+  "lodScreenHeights": [],
+  "physics": {
+    "classification": "Decorative",
+    "collider": "None"
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "1490ea21459e8e40e0ec03df4cb8fa44f83ab31df13785bb83f30000f7853121",
+  "fbxSha256": "f6cb02b19a45979278d3fd1776aa216bfc24dd084c05af34648b35707d856ecc"
+}

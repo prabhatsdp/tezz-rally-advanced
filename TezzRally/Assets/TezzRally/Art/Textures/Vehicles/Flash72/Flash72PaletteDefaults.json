@@ -1,0 +1,74 @@
+{
+  "variants": [
+    {
+      "variant": "Default",
+      "colors": [
+        "#eadccd",
+        "#213452",
+        "#ff9e34",
+        "#222d40",
+        "#cf3418",
+        "#f85c0b",
+        "#ff9e34",
+        "#e39b0e"
+      ],
+      "nose": false
+    },
+    {
+      "variant": "Yellow",
+      "colors": [
+        "#ffae04",
+        "#1e242e",
+        "#ffdc52",
+        "#292b31",
+        "#e5a00a",
+        "#29292d",
+        "#ffdc52",
+        "#e39b0e"
+      ],
+      "nose": true
+    },
+    {
+      "variant": "Olive",
+      "colors": [
+        "#53583e",
+        "#282d23",
+        "#a69a6c",
+        "#33382d",
+        "#3a4030",
+        "#717252",
+        "#a69a6c",
+        "#e39b0e"
+      ],
+      "nose": false
+    },
+    {
+      "variant": "Blue",
+      "colors": [
+        "#449fdb",
+        "#193e63",
+        "#ffe4a9",
+        "#273d58",
+        "#d74c1a",
+        "#f58124",
+        "#ffe4a9",
+        "#e39b0e"
+      ],
+      "nose": false
+    },
+    {
+      "variant": "Red",
+      "colors": [
+        "#292b35",
+        "#202633",
+        "#ff9b53",
+        "#272d39",
+        "#be241b",
+        "#ed4a23",
+        "#ff9b53",
+        "#b81e1b"
+      ],
+      "nose": true
+    }
+  ]
+}
