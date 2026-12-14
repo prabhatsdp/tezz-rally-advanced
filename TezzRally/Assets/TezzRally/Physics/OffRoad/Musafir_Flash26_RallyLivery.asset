@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82b0199ddc7e846d69f5fb166f280039, type: 3}
+  m_Name: Musafir_Flash26_RallyLivery
+  m_EditorClassIdentifier: Assembly-CSharp::TezzRally.MusafirVehiclePreset
+  displayName: Flash 26 Rally Livery
+  mass: 1080
+  centerOfMass: {x: 0, y: 0.42, z: -0.12}
+  frontWeight: 0.46
+  bumpTravel: 0.16
+  droopTravel: 0.17
+  springRate: 28400
+  compressionDamping: 2100
+  reboundDamping: 3350
+  airborneExtensionSpeed: 1.4
+  minimumGroundDot: 0.32
+  lowSpeedSteer: 27
+  highSpeedSteer: 9
+  fullSteeringReductionSpeed: 22
+  steeringResponse: 0.96
+  frontBrakeBias: 0.62
+  brakeForce: 12000
+  handbrakeForce: 8700
+  handbrakeSideGrip: 0.49
+  driveAxles: 2
+  driveForce: 8350
+  forwardSpeed: 41
+  reverseSpeed: 7
+  lateralStiffness: 3300
+  wheelInertia: 1.65
+  wheelSpinDrag: 0.32
+  downforceAt100Kph: 650

@@ -5738,16 +5738,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: engineBrakeForce
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.mass
       value: 1600
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: rideHeightOffsetCm
-      value: -12
+      value: -13
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: compressionTravelCm
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.brakeForce
-      value: 15500
+      value: 20000
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.bumpTravel
@@ -5755,11 +5763,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.driveForce
-      value: 15000
+      value: 20000
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.springRate
-      value: 20000
+      value: 15000
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.droopTravel
@@ -5811,7 +5819,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.reboundDamping
-      value: 3000
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: forwardReverseGripMultiplier
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.lateralStiffness
@@ -5831,7 +5843,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.compressionDamping
-      value: 2000
+      value: 10000
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.airborneExtensionSpeed
@@ -5840,6 +5852,18 @@ PrefabInstance:
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.fullSteeringReductionSpeed
       value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: forwardGears.Array.data[0].topSpeedFraction
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: forwardGears.Array.data[1].topSpeedFraction
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: forwardGears.Array.data[2].topSpeedFraction
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 5239684078579417497, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: m_Mass

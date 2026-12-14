@@ -80,19 +80,51 @@ def fit_window(label, knots, side, materials):
     glass=bpy.data.objects[label+"_Glass"]
     seal_local=seal.matrix_world.inverted()
     glass_local=glass.matrix_world.inverted()
+    tag=label.rsplit("_",1)[1]
+
+    skin_points,skin_faces=[],[]
+    for key in ("Roof_Side_Rail","Door_Belt_Cap","Quarter_Belt_Cap","Pillar_Belt_Return","Front_Cowl_Return"):
+        skin=bpy.data.objects[f"{key}_{tag}"]
+        base=len(skin_points)
+        skin_points.extend(skin.matrix_world@vertex.co for vertex in skin.data.vertices)
+        skin_faces.extend(tuple(base+i for i in face.vertices) for face in skin.data.polygons)
+    body=BVHTree.FromPolygons(skin_points,skin_faces)
 
     def ring(points, inset, relief, local):
         return [local@glazing_point(p,side,relief) for p in offset_loop(points,inset)]
 
-    # The outer flange sits below the paint. The two visible lips make one narrow, rounded gasket.
+    def seat(distance, blend):
+        result=[]
+        for p in offset_loop(loop,distance):
+            point=glazing_point(p,side,-.007)
+            hit,*_=body.ray_cast(point+Vector((side*.09,0,0)),Vector((-side,0,0)),.145)
+            if hit:
+                x=max(point.x*side-.016,min(point.x*side+.026,hit.x*side))
+                point.x=side*x
+            point.x-=side*blend
+            result.append(seal_local@point)
+        return result
+
+    # The seal bridges the body opening as one continuous band.
     gasket=Mesh()
-    profile=[(-.022,-.021),(-.012,-.015),(-.005,-.010),(.001,-.006),
-             (.006,-.0045),(.011,-.005),(.013,-.008),(.010,-.014)]
-    gasket.rings([ring(loop,d,x,seal_local) for d,x in profile],"Seal",
+    profile=[(.001,-.006),(.006,-.0045),(.011,-.005),(.013,-.008),
+             (.010,-.016),(.010,-.033),(-.020,-.034)]
+    skins=[seat(-.020,.005),seat(-.013,.0035),seat(-.005,.002)]
+    gasket.rings([*skins,*(ring(loop,d,x,seal_local) for d,x in profile)],"Seal",
                  loop=True,cap=False,smooth=True)
-    # The outer seating flange carries the body color if seen from a shallow angle.
-    gasket.slots[:2*len(loop)]=["Body"]*(2*len(loop))
+    gasket.slots[:4*len(loop)]=["Body"]*(4*len(loop))
+    gasket.slots[-2*len(loop):]=["Body"]*(2*len(loop))
     replace_mesh(seal,gasket,materials)
+    seat_normals=[]
+    for face in seal.data.polygons:
+        material=seal.data.materials[face.material_index].name
+        for i in face.loop_indices:
+            current=Vector(seal.data.corner_normals[i].vector)
+            if material.endswith("_Body"):
+                normal=(seal_local.to_3x3()@Vector((side,0,.382))).normalized()
+                current=normal if normal.dot(face.normal)>0 else -normal
+            seat_normals.append(current)
+    seal.data.normals_split_custom_set(seat_normals)
 
     # A shared contour seats the glass behind the inner lip around the entire opening.
     edge=offset_loop(loop,.005)
@@ -201,10 +233,12 @@ def blend_c_pillar(tag):
 def refine_side_glazing(materials):
     changed=[]
     for side,tag in SIDES:
+        changed.append(fit_top_rail(tag,side))
+        changed.append(tuck_rear_joint(tag))
+        blend_c_pillar(tag)
         changed.extend(fit_window(f"Door_{tag}",DOOR_OPENING,side,materials))
         changed.extend(fit_window(f"Quarter_{tag}",QUARTER_OPENING,side,materials))
-        changed.extend((fit_top_rail(tag,side),fit_center_pillar(tag,side,materials),tuck_rear_joint(tag)))
-        blend_c_pillar(tag)
+        changed.append(fit_center_pillar(tag,side,materials))
     return changed
 
 

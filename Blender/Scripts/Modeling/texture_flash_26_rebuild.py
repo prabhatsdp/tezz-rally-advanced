@@ -1,5 +1,6 @@
 """Apply the default Flash 26 livery to a copy of the current modeling source."""
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -63,6 +64,93 @@ def bounds(points):
 
 def overlap(a,b):
     return all(a[0][i]<=b[1][i] and b[0][i]<=a[1][i] for i in range(2))
+
+
+def split_polygon(points,a,b):
+    axis=b-a
+    inside,outside=[],[]
+    for p,q in zip(points,points[1:]+points[:1]):
+        d,e=axis.cross(p-a),axis.cross(q-a)
+        if (d>=0)!=(e>=0):
+            joint=p.lerp(q,d/(d-e))
+            inside.append(joint)
+            outside.append(joint)
+        (inside if e>=0 else outside).append(q)
+    return inside,outside
+
+
+def inlay_paint(obj, regions, materials):
+    """Cut the body triangles at paint boundaries so paint and shell share one surface."""
+    source=obj.data
+    source.calc_loop_triangles()
+    world=obj.matrix_world
+    local=world.inverted()
+    masks=[([Vector(p) for p in poly],bounds(poly),material) for poly,material in regions]
+    shape=Mesh()
+    smooth_normals=[]
+    for tri in source.loop_triangles:
+        face=source.polygons[tri.polygon_index]
+        original=source.materials[face.material_index].name.removeprefix("M_Flash26_")
+        points=[world@source.vertices[i].co for i in tri.vertices]
+        yz=[Vector((p.y,p.z)) for p in points]
+        a,b=yz[1]-yz[0],yz[2]-yz[0]
+        determinant=a.cross(b)
+        normals=[Vector(source.corner_normals[index].vector) for index in tri.loops]
+        if not face.use_smooth or abs(determinant)<1e-9:
+            shape.add([local@p for p in points],[(0,1,2)],original,face.use_smooth)
+            smooth_normals.extend(normals)
+            continue
+        fragments=[(yz,original)]
+        for boundary,limits,paint in masks:
+            result=[]
+            for polygon,old in fragments:
+                if not overlap(bounds(polygon),limits):
+                    result.append((polygon,old))
+                    continue
+                for start,end in zip(boundary,boundary[1:]+boundary[:1]):
+                    polygon,remainder=split_polygon(polygon,start,end)
+                    if len(remainder)>=3:
+                        result.append((remainder,old))
+                    if len(polygon)<3:
+                        break
+                if len(polygon)>=3:
+                    result.append((polygon,paint))
+            fragments=result
+        for polygon,slot in fragments:
+            indices=[(0,i,i+1) for i in range(1,len(polygon)-1)
+                     if abs((polygon[i]-polygon[0]).cross(polygon[i+1]-polygon[0]))>1e-11]
+            if not indices:
+                continue
+            positioned=[]
+            fitted=[]
+            for p in polygon:
+                delta=p-yz[0]
+                v,w=delta.cross(b)/determinant,a.cross(delta)/determinant
+                u=1-v-w
+                positioned.append(local@(points[0]*u+points[1]*v+points[2]*w))
+                fitted.append((normals[0]*u+normals[1]*v+normals[2]*w).normalized())
+            shape.add(positioned,indices,slot,smooth=True)
+            smooth_normals.extend(fitted)
+
+    mesh=bpy.data.meshes.new(obj.name+"_Inlaid")
+    mesh.from_pydata(shape.points,[],shape.faces)
+    slot_names=list(dict.fromkeys(shape.slots))
+    for slot in slot_names:
+        mesh.materials.append(materials[slot])
+    for face,slot,smooth in zip(mesh.polygons,shape.slots,shape.smooth,strict=True):
+        face.material_index=slot_names.index(slot)
+        face.use_smooth=smooth
+    obj.data=mesh
+    loops=[Vector()]*len(obj.data.loops)
+    for face in obj.data.polygons:
+        for index in face.loop_indices:
+            normal=smooth_normals[obj.data.loops[index].vertex_index]
+            loops[index]=normal if normal.dot(face.normal)>0 else -normal
+    obj.data.normals_split_custom_set(loops)
+    name=source.name
+    if not source.users:
+        bpy.data.meshes.remove(source)
+    obj.data.name=name
 
 
 def glyphs(body, font, width, height, origin, angle=0):
@@ -162,7 +250,8 @@ def classify(obj, face):
         center=face.center
         return "Tread" if math.hypot(center.y,center.z)>.336 else "Tire"
     if name.startswith("Rim_5_Spoke_"):
-        return "Rim_Lip" if face.index<140 else "Rim_Center" if face.index<162 else "Rim_Spokes"
+        cutoff=max(0,len(obj.data.polygons)-62)
+        return "Rim_Lip" if face.index<cutoff else "Rim_Center" if face.index<cutoff+22 else "Rim_Spokes"
     if name.startswith("Fender_Flare_"):
         return "Flare"
     if name.startswith("Front_Bumper") and current=="Trim":
@@ -228,15 +317,9 @@ def add_livery(group, materials):
         quarter=bpy.data.objects[f"Rear_Quarter_Side_{tag}"]
         side_band=[(-.914,.586),(.732,.615),(.751,.701),(-.893,.749)]
         lower=[(-.880,.315),(.782,.315),(.800,.398),(-.830,.426)]
-        for piece in (fender,door,quarter):
-            decal(f"Livery_{piece.name}_Blue",piece,[side_band],"Side_Stripe",.00062,group,materials,side)
-            decal(f"Livery_{piece.name}_Lower_Orange",piece,[lower],"Rocker_Paint",.00069,group,materials,side)
-        decal(f"Livery_Rear_Kickup_{tag}",quarter,
-              [[(-1.689,.336),(-.729,.331),(-.645,.429),(-1.665,.441)]],
-              "Rear_Panel",.00105,group,materials,side)
-        decal(f"Livery_Front_Kickup_{tag}",fender,
-              [[(1.443,.340),(1.901,.354),(1.909,.421),(1.526,.428)]],
-              "Nose_Paint",.00107,group,materials,side)
+        base_regions=[(side_band,"Side_Stripe"),(lower,"Rocker_Paint")]
+        rear_kickup=[(-1.689,.336),(-.729,.331),(-.645,.429),(-1.665,.441)]
+        front_kickup=[(1.443,.340),(1.901,.354),(1.909,.421),(1.526,.428)]
         center=(-.247,.653)
         for label,radius,slot,level in (("Border",.211,"Roundel_Edge",.00132),
                                        ("Ivory",.183,"Roundel",.00189)):
@@ -249,6 +332,9 @@ def add_livery(group, materials):
             local=glyphs(body,fonts[font],width,height,(pos[0]*side,pos[1]))
             words=[[(x*side,z) for x,z in poly] for poly in local]
             decal(f"Livery_{label}_{tag}",door,words,slot,level,group,materials,side)
+        inlay_paint(door,base_regions,materials)
+        inlay_paint(fender,[*base_regions,(front_kickup,"Nose_Paint")],materials)
+        inlay_paint(quarter,[*base_regions,(rear_kickup,"Rear_Panel")],materials)
         for axle,_ in AXLES:
             name=f"{axle}_{tag}"
             wheel=bpy.data.objects[f"Wheel_{name}"]
@@ -327,7 +413,7 @@ def create_color_controls(scene, materials, livery):
 
 
 def main():
-    bpy.ops.wm.open_mainfile(filepath=str(SOURCE))
+    bpy.ops.wm.open_mainfile(filepath=os.environ.get("FLASH26_MODEL_INPUT",str(SOURCE)))
     scene=bpy.context.scene
     scene.name="Flash 26 • Default Rally Livery"
     group=bpy.data.collections[ASSET]
@@ -359,7 +445,7 @@ def main():
             if area.type=="PROPERTIES":
                 area.spaces.active.context="OBJECT"
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT))
+    bpy.ops.wm.save_as_mainfile(filepath=os.environ.get("FLASH26_LIVERY_OUTPUT",str(OUTPUT)),relative_remap=False)
 
 
 if __name__=="__main__":

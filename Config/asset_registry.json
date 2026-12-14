@@ -8,7 +8,9 @@
     "R": "References/Images/Models/Low-Poly Rocks and Terrain Modules.png",
     "V": "References/Images/Models/Stylised Autumn Vegetation Asset Sheet.png",
     "C": "References/Images/Models/Stylised Low-Poly Rally Assets Catalog.png",
-    "O": "References/Images/Models/Low-Poly Off-Road Vehicle Collection.png"
+    "O": "References/Images/Models/Low-Poly Off-Road Vehicle Collection.png",
+    "MC": "References/Images/Models/ModernRallyCoupe/ModelReference.png",
+    "MCP": "References/Images/Models/ModernRallyCoupe/ConstructionReference.png"
   },
   "phases": [
     "Project setup",
@@ -909,6 +911,15 @@
       "title": "Additional rally car variants",
       "meshes": [
         "Vehicle_OffroadBuggy_01"
+      ],
+      "materialVariants": [],
+      "assemblies": []
+    },
+    "14.5": {
+      "title": "Modern Rally Coupe test vehicle",
+      "meshes": [
+        "Vehicle_ModernRallyCoupe_01",
+        "Vehicle_ModernRallyCoupe_01_Refined"
       ],
       "materialVariants": [],
       "assemblies": []
@@ -5881,6 +5892,44 @@
           "file": "References/Images/Models/Low-Poly Off-Road Vehicle Collection.png",
           "rowAndApproximateX": "3 1–19",
           "slot": 11
+        }
+      ],
+      "lod": "LOD0_LOD1",
+      "status": "complete"
+    },
+    {
+      "assetId": "Vehicle_ModernRallyCoupe_01",
+      "label": "Wide-arch modern rally coupe in neutral satin test paint",
+      "step": "14.5",
+      "category": "Vehicles",
+      "origin": "reference",
+      "references": [
+        {
+          "file": "References/Images/Models/ModernRallyCoupe/ModelReference.png",
+          "rowAndApproximateX": "Full sheet, exterior views and dimensions"
+        },
+        {
+          "file": "References/Images/Models/ModernRallyCoupe/ConstructionReference.png",
+          "rowAndApproximateX": "Full sheet, exploded assemblies, cockpit and underside"
+        }
+      ],
+      "lod": "LOD0_LOD1",
+      "status": "complete"
+    },
+    {
+      "assetId": "Vehicle_ModernRallyCoupe_01_Refined",
+      "label": "Modern Rally Coupe with continuous low-poly shell and image-aligned stance",
+      "step": "14.5",
+      "category": "Vehicles",
+      "origin": "reference",
+      "references": [
+        {
+          "file": "References/Images/Models/ModernRallyCoupe/ModelReference.png",
+          "rowAndApproximateX": "Full sheet, six elevations and two three-quarter views"
+        },
+        {
+          "file": "References/Images/Models/ModernRallyCoupe/ConstructionReference.png",
+          "rowAndApproximateX": "Full sheet, shells, running gear, cabin and wing"
         }
       ],
       "lod": "LOD0_LOD1",

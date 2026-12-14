@@ -68,10 +68,13 @@ namespace TezzRally.Editor
         {
             var root = Selection.activeGameObject;
             var visual = root.transform.Find("Visual");
+            var rendererRoot = root;
             if (visual)
                 root = visual.gameObject;
+            else if (root.transform.parent && root.transform.parent.TryGetComponent<MusafirCoupeRunningGear>(out _))
+                rendererRoot = root.transform.parent.gameObject;
 
-            if (!TryBind(root, out var count))
+            if (!TryBind(root, out var count, rendererRoot))
             {
                 EditorUtility.DisplayDialog("Flash 26 Livery Colors",
                     "Select the Flash 26 Visual root in a scene or editable prefab. Keep the exported M_Flash26 material names.",
@@ -81,10 +84,11 @@ namespace TezzRally.Editor
             Debug.Log($"Bound {count} Flash 26 color channels on {root.name}.", root);
         }
 
-        internal static bool TryBind(GameObject visual, out int channelCount)
+        internal static bool TryBind(GameObject visual, out int channelCount, GameObject rendererRoot = null)
         {
             channelCount = 0;
-            var renderers = visual.GetComponentsInChildren<MeshRenderer>(true);
+            var renderers = (rendererRoot ? rendererRoot : visual).GetComponentsInChildren<MeshRenderer>(true)
+                .Where(renderer => renderer.enabled).ToArray();
             var slots = renderers.SelectMany(renderer => renderer.sharedMaterials
                 .Select((material, index) => (Renderer: renderer, Material: material, Index: index)))
                 .Where(slot => slot.Material && slot.Material.name.StartsWith(Prefix, StringComparison.Ordinal))

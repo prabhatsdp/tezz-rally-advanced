@@ -1,0 +1,174 @@
+{
+  "assetId": "Vehicle_ModernRallyCoupe_01_Refined",
+  "assetName": "Modern Rally Coupe 01 \u2013 Refined",
+  "category": "Vehicles",
+  "collection": "Vehicle_ModernRallyCoupe_01_Refined",
+  "references": [
+    {
+      "file": "References/Images/Models/ModernRallyCoupe/ModelReference.png",
+      "rowAndApproximateX": "Full sheet, exterior views and dimensions"
+    },
+    {
+      "file": "References/Images/Models/ModernRallyCoupe/ConstructionReference.png",
+      "rowAndApproximateX": "Full sheet, exploded assemblies, cockpit and underside"
+    }
+  ],
+  "textureDependencies": [
+    "Blender/Textures/Vehicles/ModernRallyCoupe/T_ModernRallyCoupe_TestPaint.png"
+  ],
+  "requireUv": true,
+  "materials": {
+    "M_ModernRallyCoupe_TestPaint": {
+      "baseColor": "#FFFFFFFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6599999999999999,
+        "metallic": 0.1,
+        "emission": 0
+      },
+      "unityBaseTexturePath": "Assets/TezzRally/Art/Textures/Vehicles/ModernRallyCoupe/T_ModernRallyCoupe_TestPaint.png"
+    },
+    "M_ModernRallyCoupe_Trim": {
+      "baseColor": "#363B43ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.48,
+        "metallic": 0.06,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_Rubber": {
+      "baseColor": "#303237ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.31999999999999995,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_Intake": {
+      "baseColor": "#1A1E24ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.42000000000000004,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_Alloy": {
+      "baseColor": "#79818Cff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6699999999999999,
+        "metallic": 0.52,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_Machined": {
+      "baseColor": "#B0B5BAff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.65,
+        "metallic": 0.64,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_Cabin": {
+      "baseColor": "#42464Cff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.37,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_Seat": {
+      "baseColor": "#555962ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.29000000000000004,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_Glass": {
+      "baseColor": "#91A3B01f",
+      "finish": {
+        "surface": "Transparent",
+        "smoothness": 0.78,
+        "metallic": 0.0,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_Lamp": {
+      "baseColor": "#CBD4DFff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.73,
+        "metallic": 0.12,
+        "emission": 0
+      }
+    },
+    "M_ModernRallyCoupe_DRL": {
+      "baseColor": "#E6EFF7ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.73,
+        "metallic": 0.0,
+        "emission": 0.65
+      }
+    },
+    "M_ModernRallyCoupe_Tail": {
+      "baseColor": "#A23035ff",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6799999999999999,
+        "metallic": 0.0,
+        "emission": 0.38
+      }
+    },
+    "M_ModernRallyCoupe_TailSignature": {
+      "baseColor": "#C63642FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.62,
+        "metallic": 0,
+        "emission": 0.82
+      }
+    },
+    "M_ModernRallyCoupe_RefinedGlass": {
+      "baseColor": "#60708045",
+      "finish": {
+        "surface": "Transparent",
+        "smoothness": 0.84,
+        "metallic": 0,
+        "emission": 0
+      }
+    }
+  },
+  "lodScreenHeights": [
+    0.38,
+    0.035
+  ],
+  "physics": {
+    "classification": "Vehicle",
+    "collider": "CompoundBox",
+    "compound": [
+      "COL_Vehicle_ModernRallyCoupe_01_Refined_Sills",
+      "COL_Vehicle_ModernRallyCoupe_01_Refined_Cab",
+      "COL_Vehicle_ModernRallyCoupe_01_Refined_Nose"
+    ],
+    "surface": "Metal",
+    "mass": 1240,
+    "vehicle": {
+      "wheelPrefix": "Wheel_",
+      "wheelRadius": 0.405,
+      "suspensionDistance": 0.106,
+      "centerOfMass": {
+        "x": 0,
+        "y": 0.52,
+        "z": 0
+      }
+    }
+  }
+}

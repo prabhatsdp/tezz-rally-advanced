@@ -640,6 +640,13 @@ Material or graphic treatments: `Vehicle_Rally_01_WhiteRed`, `Vehicle_Rally_01_B
 |---|---|---|
 | `Vehicle_OffroadBuggy_01` | Rounded blue-and-cream off-road buggy with a gold skid plate and roof lights | O3 1–19, first column |
 
+### 14.5 Modern Rally Coupe test vehicle
+
+| Asset ID | Model | References |
+|---|---|---|
+| `Vehicle_ModernRallyCoupe_01` | Wide-arch coupe with editable body panels, interior and running gear, using satin gray inspection paint | Full [model sheet](../References/Images/Models/ModernRallyCoupe/ModelReference.png) and [construction sheet](../References/Images/Models/ModernRallyCoupe/ConstructionReference.png) |
+| `Vehicle_ModernRallyCoupe_01_Refined` | Same coupe with a continuous low-poly shell, raised roof, fitted lights and fenders, and a smaller rear wing | [Six wheel-aligned comparison grids](../Blender/Renders/Vehicles/ModernRallyCoupe_Refined/Comparisons/Grid_Overview.png) |
+
 ### 15.1 Countryside showcase environments
 
 - Asphalt corner, grassland, vineyard hairpin, and village (B1 0–75; C1–3; C6–8).

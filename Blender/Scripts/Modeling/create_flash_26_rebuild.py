@@ -20,7 +20,7 @@ TRACK = .724
 ARCH_CUT = .397
 SIDES = ((-1, "L"), (1, "R"))
 # Clay values are assigned per modeling assembly to keep the seams and volumes readable.
-CLAY = {"Body":.66, "Rubber":.092, "Trim":.205, "Grille":.115, "Glass":.084, "Lens":.67,
+CLAY = {"Body":.66, "Rubber":.092, "Trim":.205, "Seal":.14, "Grille":.115, "Glass":.084, "Lens":.67,
         "Metal":.41, "Interior":.235, "Seat":.19, "Studio":.18,
         "Underbody":.21, "Skid":.37, "Axle":.32, "Suspension":.53,
         "Linkage":.27, "Exhaust":.43, "Brake":.47}
@@ -103,7 +103,11 @@ def tube(emit, name, points, radius, slot, parent=None, segments=6):
 
 def deck_profile(y, u):
     w, z, middle, crest = section(y)
-    horn = max(0,1-abs(u-.79)/.27)**1.1 * min(1,(1-u)/.13)
+    crown_distance=min(1,abs(u-.79)/.27)
+    angular_crest=(1-crown_distance)**1.1
+    rounded_crest=.5+.5*math.cos(math.pi*crown_distance)
+    nose_blend=smoothstep((y-.98)/.40)
+    horn=(angular_crest+(rounded_crest-angular_crest)*nose_blend)*min(1,(1-u)/.13)
     crown, = interpolate(HOOD_CROWN,y)
     return Vector((w*u,y,middle+(z-middle)*u*u+crest*horn+crown*(1-u*u)**1.65))
 
@@ -274,10 +278,20 @@ def body(emit, groups):
         panel("Front_Fender_Side_"+tag,[.635]+[y for y in stations if y>.635])
         panel("Rear_Quarter_Side_"+tag,[y for y in stations if y<-.638]+[-.638])
         panel("Door_"+tag,[-.628]+[y for y in stations if -.628<y<.627]+[.627],cabin_door_anchors[side])
+        for label,station in (("Front",.631),("Rear",-.633)):
+            rows=[]
+            for y in (station-.032,station,station+.032):
+                row=[]
+                for z in (.270,.331,.460,.588,.710,.815,outer(y,1).z):
+                    point=side_point(flank_station(y,z),z,side)
+                    point.x-=side*.022
+                    row.append(point)
+                rows.append(row)
+            emit(f"Door_Jamb_Return_{label}_{tag}",patch(rows,"Seal",(-side*.009,0,0),smooth=True))
         for axle,y in AXLES:
             rows=[]
             arch_section=((.482,-.004),(.458,.004),(.436,.018),(.415,.039),(.399,.053),(.388,.030))
-            for a in step(-.27,math.pi+.27,22):
+            for a in step(-.27,math.pi+.27,40):
                 row=[]
                 for radius,flange in arch_section:
                     sy = y + radius*math.cos(a)
@@ -295,14 +309,14 @@ def body(emit, groups):
             emit(f"Fender_Flare_{axle}_{tag}",arch)
 
         rocker=[]
-        for y in (-.905,-.814,-.661,-.32,.22,.505,.697,.824):
-            end = max(0,(abs(y)-.67))*.22
+        for y in (-.865,-.813,-.749,-.660,-.469,-.250,0,.205,.391,.560,.670,.761,.822):
+            end=.032*smoothstep((abs(y)-.66)/.23)
             row=[]
-            for dx,z in ((-.022,.251),(.000,.268),(.021,.298),(.016,.341),(.003,.370)):
+            for dx,z in ((-.020,.254),(-.002,.266),(.016,.288),(.023,.317),(.017,.356),(.003,.392),(-.018,.401)):
                 x=side_point(y,z,side).x+side*(dx-end)
                 row.append((x,y,z))
             rocker.append(row)
-        emit(f"Rocker_{tag}",patch(rocker,"Trim",(-side*.013,0,0)))
+        emit(f"Rocker_{tag}",patch(rocker,"Trim",(-side*.018,0,0),closed=True,smooth=True))
 
         # Hood, fender and lamp cheek share a boundary rule. The cheek maps a quad
         # perimeter into circular edge loops around the opening.
@@ -317,10 +331,10 @@ def body(emit, groups):
         smooth_shoulder(surface,side)
         headlamp(emit,side,tag,lamp_y,lamp_u)
         housing=Mesh()
-        housing.y_box(side*.640,1.778,.534,.164,.059,.083,.023,"Trim",.008)
+        housing.y_box(side*.640,1.745,.529,.153,.043,.076,.023,"Trim",.008)
         emit(f"Front_Indicator_Housing_{tag}",housing)
         indicator=Mesh()
-        indicator.y_box(side*.640,1.810,.534,.132,.023,.057,.017,"Lens",.005)
+        indicator.y_box(side*.640,1.770,.529,.130,.015,.054,.018,"Lens",.004)
         emit(f"Front_Indicator_Lens_{tag}",indicator)
         side_marker=Mesh()
         z=.679
@@ -363,12 +377,27 @@ def body(emit, groups):
 
 
 def headlamp(emit,side,tag,ys,us):
-    boundary=[outer(ys[0],u,side) for u in us[:-1]]
-    boundary += [outer(y,us[-1],side) for y in ys[:-1]]
-    boundary += [outer(ys[-1],u,side) for u in us[:0:-1]]
-    boundary += [outer(y,us[0],side) for y in ys[:0:-1]]
-    center = Vector((side*.587,1.624,.762))
+    domain=[(ys[0],u) for u in us[:-1]]
+    domain += [(y,us[-1]) for y in ys[:-1]]
+    domain += [(ys[-1],u) for u in us[:0:-1]]
+    domain += [(y,us[0]) for y in ys[:0:-1]]
+    boundary=[outer(y,u,side) for y,u in domain]
     normal = Vector((side*.255,.780,.572)).normalized()
+    center = Vector((side*.587,1.624,.762))-normal*.021
+    shell=[]
+    for y,u in domain:
+        along=outer(y+.040,u,side)-outer(y-.040,u,side)
+        across=outer(y,min(1,u+.035),side)-outer(y,u-.035,side)
+        n=across.cross(along).normalized()
+        shell.append(n if n.dot(normal)>0 else -n)
+
+    # Subdivide along each shared edge so the new samples remain on the fender
+    # boundary while the inner ring follows the lens at close, even intervals.
+    def subdivide_loop(loop):
+        return [a.lerp(b,t) for a,b in zip(loop,loop[1:]+loop[:1]) for t in (0,1/3,2/3)]
+
+    boundary=subdivide_loop(boundary)
+    shell=[n.normalized() for n in subdivide_loop(shell)]
     axis_x = Vector((1,0,0))
     axis_x = (axis_x-normal*axis_x.dot(normal)).normalized()
     axis_z = normal.cross(axis_x)
@@ -380,17 +409,42 @@ def headlamp(emit,side,tag,ys,us):
     def ring(radius,depth):
         return [center+axis*radius+normal*depth for axis in directions]
     edge = ring(.145,.004)
-    shoulder = [a.lerp(b,.62) for a,b in zip(boundary,edge)]
     cheek = Mesh()
-    cheek.rings([boundary,shoulder,edge,ring(.134,-.005),ring(.132,-.025)],"Body",cap=False,smooth=True)
-    smooth_shoulder(emit(f"Headlamp_Quad_Surround_{tag}",cheek),side)
+    for_t=(0,.13,.28,.47,.64,.79,.91,1)
+    rings=[]
+    normals=[]
+    for t in for_t:
+        row=[]
+        for start,end,n in zip(boundary,edge,shell):
+            delta=end-start
+            rise=delta.dot(normal)
+            radial=delta-normal*rise
+            # Keep projected edge loops concentric. Limit the outer tangent so
+            # the painted panel cannot form a ridge between the fender and bezel.
+            slope=-n.dot(radial)/max(.25,n.dot(normal))
+            slope=max(min(0,2.6*rise),min(max(0,2.6*rise),slope))
+            depth=rise*smoothstep(t)+slope*t*(1-t)**2
+            row.append(start+radial*t+normal*depth)
+            normals.append(n.lerp(normal,smoothstep(t)).normalized())
+        rings.append(row)
+    cheek.rings([*rings,ring(.134,-.005),ring(.132,-.025)],"Body",cap=False,smooth=True)
+    cheek_obj=emit(f"Headlamp_Quad_Surround_{tag}",cheek)
+    loops=[]
+    for polygon in cheek_obj.data.polygons:
+        for index in polygon.loop_indices:
+            vertex=cheek_obj.data.loops[index].vertex_index
+            n=normals[vertex] if vertex<len(normals) else normal
+            loops.append(n if n.dot(polygon.normal)>0 else -n)
+    cheek_obj.data.normals_split_custom_set(loops)
     bezel=Mesh()
-    # Separate black housing and optical face sit within the inner body loop.
-    bezel.rings([ring(.131,-.026),ring(.133,-.009),ring(.130,-.004),ring(.123,-.010),ring(.122,-.027)],
+    # The painted opening, housing and lens share the same angular samples.
+    bezel.rings([ring(.134,-.026),ring(.135,-.009),ring(.131,-.004),
+                 ring(.123,-.010),ring(.122,-.027)],
                 "Trim",loop=True,cap=False,smooth=True)
     emit(f"Headlamp_Bezel_{tag}",bezel)
     lens=Mesh()
-    lens.rings([ring(.122,-.012),ring(.123,-.004),ring(.106,.005),ring(.055,.011)],"Lens",smooth=True)
+    lens.rings([ring(.122,-.012),ring(.123,-.004),ring(.106,.005),
+                ring(.055,.011)],"Lens",smooth=True)
     emit(f"Headlamp_Lens_{tag}",lens)
 
 
@@ -482,10 +536,29 @@ def cabin(emit,pivot,doors,body_stations):
         domain = [*((u,0) for u in roof_columns),(1,.15),(1,.80),(1,.93),
                   *((u,1) for u in reversed(roof_columns)),(-1,.93),(-1,.80),(-1,.15)]
         inset_surface(emit,label,surface,domain,direction)
+        # A recessed inner return closes the view behind the painted pillars and glass seal.
+        for side,tag in SIDES:
+            return_rows=[]
+            for t in (0,.12,.28,.45,.63,.80,.93,1):
+                seam=surface(side,t)
+                outward=Vector((side,0,0))
+                return_rows.append((
+                    seam+outward*.022+direction*.014,
+                    seam+outward*.003+direction*.022,
+                    seam-outward*.024+direction*.034,
+                ))
+            emit(f"{label}_Pillar_Liner_{tag}",patch(return_rows,"Seal",(0,.009,-.012),closed=True,smooth=True))
     cowl=patch([[front(u,0),front(u,0).lerp(outer(.629,abs(u)*.515,1 if u>=0 else -1),.52),
                  outer(.629,abs(u)*.515,1 if u>=0 else -1)+Vector((0,-.006,-.006))]
                 for u in (-1,*glazing_columns,1)],"Body",(0,0,-.018),smooth=True)
     emit("Windshield_Cowl",cowl)
+    dash_top=[]
+    for u in roof_columns:
+        cowl_point=front(u,0)
+        dash_edge=Vector((.608*u,.455+.031*u*u,.915-.018*u*u))
+        middle=cowl_point.lerp(dash_edge,.49)-Vector((0,0,.010))
+        dash_top.append((cowl_point+Vector((0,-.012,-.012)),middle,dash_edge))
+    emit("Dashboard_Cowl_Infill",patch(dash_top,"Interior",(0,0,-.019),closed=True,smooth=True))
     deck_rail=patch([[rear(u,0),outer(-1.499,abs(u)*.62,1 if u>=0 else -1)+Vector((0,0,-.011))]
                      for u in roof_columns],"Body",(0,0,-.017),smooth=True)
     emit("Backlight_Deck_Rail",deck_rail)
@@ -522,6 +595,17 @@ def cabin(emit,pivot,doors,body_stations):
         quarter=[xyz(y,z) for y,z in rear_knots]
         side_window(f"Door_{tag}",door,hinge)
         side_window(f"Quarter_{tag}",quarter)
+        pillar_outline=[(p.z,p.x,p.y) for p in door[:6]]
+        pillar_cap=[]
+        for t in (0,.14,.28,.42,.56,.70,.84,1):
+            edge=front(side,t)
+            x,y=interpolate(pillar_outline,edge.z)
+            glass_side=Vector((x-side*.022,y-.013,edge.z))
+            glass_front=edge+Vector((-side*.017,-.022,-.006))
+            ridge=glass_front.lerp(glass_side,.52)+Vector((-side*.006,0,0))
+            pillar_cap.append((glass_front,ridge,glass_side))
+        emit(f"Cockpit_A_Pillar_Cap_{tag}",patch(pillar_cap,"Interior",(-side*.014,0,0),
+                                                 closed=True,smooth=True))
 
         def strip(label, rows, slot="Body", parent=None):
             offset=parent.location if parent else Vector()
@@ -759,9 +843,9 @@ def interior(emit):
     emit("Seat_Driver",seat)
     yoke=Mesh()
     center=Vector((-.291,.172,.825))
-    yoke.pipe([center+Vector((.134*math.cos(a),-.048*math.sin(a),.129*math.sin(a))) for a in angles(20)],.011,"Trim",5,True,True)
+    yoke.pipe([center+Vector((.134*math.cos(a),.033*math.sin(a),.129*math.sin(a))) for a in angles(32)],.011,"Trim",7,True,True)
     for a in (math.pi*.15,math.pi*.85,math.pi*1.5):
-        yoke.pipe([center,center+Vector((.123*math.cos(a),-.043*math.sin(a),.116*math.sin(a)))],.011,"Metal",5)
+        yoke.pipe([center,center+Vector((.123*math.cos(a),.030*math.sin(a),.116*math.sin(a)))],.011,"Metal",6)
     yoke.y_box(center.x,center.y,center.z,.084,.034,.084,.024,"Trim")
     emit("Steering_Wheel",yoke)
     tube(emit,"Shifter_Stem",[(0,-.052,.521),(0,-.092,.679)],.009,"Metal")
@@ -800,12 +884,22 @@ def underbody_structure(emit):
         emit(f"Front_Lamp_Backplate_{tag}",baffle)
         for axle,y in AXLES:
             rows=[]
-            for angle in step(-.17,math.pi+.17,18):
-                sy=y+.455*math.cos(angle)
-                z=TIRES[0]+.455*math.sin(angle)
-                limit=min(.739,abs(side_point(shoulder_station(sy),z,side).x)-.057)
-                rows.append([(side*(.485+(limit-.485)*t),sy,z) for t in (0,.15,.57,.83,1)])
-            emit(f"Inner_Wheel_Tub_{axle}_{tag}",patch(rows,"Underbody",(0,0,.012),closed=True))
+            for angle in step(-.25,math.pi+.25,40):
+                sin,cos=math.sin(angle),math.cos(angle)
+                lip_y,lip_z=y+.388*cos,TIRES[0]+.388*sin
+                taper=.30+.70*max(0,sin)**.70
+                shell_x=abs(side_point(lip_y,lip_z,side).x)
+                outer_x=min(.875,shell_x+.030*taper)-.012
+                rows.append([(side*(.476+(outer_x-.476)*t),y+radius*cos,TIRES[0]+radius*sin)
+                             for t,radius in ((0,.460),(.22,.453),(.48,.441),(.77,.425),(.95,.411),(1,.402))])
+            emit(f"Inner_Wheel_Tub_{axle}_{tag}",patch(rows,"Trim",(-side*.008,0,.008),
+                                                        closed=True,smooth=True))
+            back=[]
+            for angle in step(-.13,math.pi+.13,24):
+                sin,cos=math.sin(angle),math.cos(angle)
+                back.append([(side*.448,y+radius*cos,TIRES[0]+radius*sin) for radius in (.254,.440,.463)])
+            emit(f"Wheelhouse_Splash_Shield_{axle}_{tag}",patch(back,"Trim",
+                 (-side*.018,0,0),closed=True,smooth=True))
 
     tunnel=patch([[(x,y,z) for x,z in ((-.184,.322),(-.123,.370),(-.069,.403),(.069,.403),(.123,.370),(.184,.322))]
                   for y in (-.870,-.625,.238,.794)],"Underbody",(0,0,.010),closed=True)
@@ -979,8 +1073,8 @@ def make_wheel(emit,wheel,axle,side,tag):
     for x,r in curve:
         phase=(abs(x)/width)*.160 if r>=.322 else 0
         ring=[]
-        for i,a in enumerate(angles(32)):
-            relief=.008 if r>=.322 and i%4==1 else 0
+        for i,a in enumerate(angles(72)):
+            relief=.0018*math.sin(9*a)**2 if .322<=r<radius-.008 else 0
             ring.append((x,(r-relief)*math.sin(a+phase),(r-relief)*math.cos(a+phase)))
         tread.append(ring)
     tire=Mesh()
@@ -989,7 +1083,7 @@ def make_wheel(emit,wheel,axle,side,tag):
     rim=Mesh()
     radial("X",(0,0,0),[(side*-.106,.211),(side*-.101,.220),(side*.082,.220),
                          (side*.105,.214),(side*.104,.197),(side*-.101,.191),(side*-.106,.200)],
-           20,"Metal",rim,close=True,smooth=True)
+           40,"Metal",rim,close=True,smooth=True)
     radial("X",(0,0,0),[(side*.043,.050),(side*.081,.052),(side*.096,.042)],10,"Metal",rim,smooth=True)
     for a in angles(5):
         spoke=[(.040,-.020),(.107,-.020),(.201,-.032),(.204,.030),(.107,.019),(.040,.020)]
@@ -1120,9 +1214,10 @@ def main():
                 area.spaces.active.shading.color_type="MATERIAL"
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active=root
-    SOURCE.parent.mkdir(parents=True,exist_ok=True)
+    destination=Path(os.environ.get("FLASH26_MODEL_OUTPUT",str(SOURCE)))
+    destination.parent.mkdir(parents=True,exist_ok=True)
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE))
+    bpy.ops.wm.save_as_mainfile(filepath=str(destination),relative_remap=False)
 
 
 if __name__=="__main__":

@@ -2,6 +2,8 @@
 
 [Editable Blender model](../../Blender/Assets/Vehicles/Flash26/Flash26_RallyCoupe_Rebuild.blend) · [Modeling script](../../Blender/Scripts/Modeling/create_flash_26_rebuild.py)
 
+The textured revision with the refitted side glass is available as a separate Unity rally prefab. [Unity setup, controls and test results](FLASH26_RALLY_LIVERY_UNITY.md)
+
 ## Textured side window fit
 
 The four side panes and their seals were refitted in the default livery copy. The corners are rounded, the glass seats beneath a thin gasket, and the painted seating flange follows the opening. The roof rail runs smoothly across the center pillar, and the lower rear pillar blends into the rear quarter. Each front side window and its seal still move with the door hinge.

@@ -184,10 +184,13 @@ def export(recipe, stage_unity, replace):
         return
 
     old_selection, old_active = list(bpy.context.selected_objects), bpy.context.view_layer.objects.active
+    hidden_objects = [obj for obj in objects if obj.hide_get()]
     with tempfile.TemporaryDirectory(prefix="tezz-export-") as staging:
         fbx = Path(staging) / (asset_id + ".fbx")
         try:
             bpy.ops.object.select_all(action="DESELECT")
+            for obj in hidden_objects:
+                obj.hide_set(False)
             for obj in objects:
                 obj.select_set(True)
                 if not obj.select_get():
@@ -204,6 +207,8 @@ def export(recipe, stage_unity, replace):
                 raise RuntimeError(f"FBX exporter returned {result}.")
         finally:
             bpy.ops.object.select_all(action="DESELECT")
+            for obj in hidden_objects:
+                obj.hide_set(True)
             for obj in old_selection:
                 obj.select_set(True)
             bpy.context.view_layer.objects.active = old_active

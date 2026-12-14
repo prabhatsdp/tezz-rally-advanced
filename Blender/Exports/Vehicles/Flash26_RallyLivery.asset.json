@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Flash26_RallyLivery",
+  "assetName": "Flash 26 Rally Coupe \u2014 Updated Livery",
+  "category": "Vehicles",
+  "sourceBlenderFile": "Blender/Assets/Vehicles/Flash26/Flash26_RallyCoupe_DefaultLivery.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/Flash 26 Orthographic and Detail Reference.png",
+      "rowAndApproximateX": "Flash 26 default livery"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vehicles/Flash26_RallyLivery.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vehicles/Flash26_RallyLivery.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vehicles/Flash26_RallyLivery.prefab",
+  "blenderDimensions": {
+    "x": 1.75,
+    "y": 4.0,
+    "z": 1.4819036722183228
+  },
+  "unityDimensions": {
+    "x": 1.75,
+    "y": 1.4819036722183228,
+    "z": 4.0
+  },
+  "triangleCount": 71023,
+  "requireUv": true,
+  "materials": [
+    {
+      "slot": "M_Flash26_Axle",
+      "baseColor": "#444651FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Axle.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.42000001668930054,
+        "metallic": 0.23000000417232513,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Body",
+      "baseColor": "#E9DCCBFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Body.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6100000143051147,
+        "metallic": 0.07999999821186066,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Bonnet_Stripe",
+      "baseColor": "#114A9BFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Bonnet_Stripe.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5800000131130219,
+        "metallic": 0.03999999910593033,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Brake",
+      "baseColor": "#6E6268FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Brake.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.4700000286102295,
+        "metallic": 0.23999999463558197,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Brake_Caliper",
+      "baseColor": "#BD572FFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Brake_Caliper.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5200000107288361,
+        "metallic": 0.1599999964237213,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Exhaust",
+      "baseColor": "#9C9292FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Exhaust.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6299999952316284,
+        "metallic": 0.5199999809265137,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Flare",
+      "baseColor": "#343742FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Flare.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.03999999910593033,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Front_Bumper",
+      "baseColor": "#3A3A3FFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Front_Bumper.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.07999999821186066,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Glass",
+      "baseColor": "#596B89A8",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Glass.mat",
+      "finish": {
+        "surface": "Transparent",
+        "smoothness": 0.8499999940395355,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Grille",
+      "baseColor": "#20232BFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Grille.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.3500000238418579,
+        "metallic": 0.03999999910593033,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Handle",
+      "baseColor": "#55535AFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Handle.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5800000131130219,
+        "metallic": 0.3499999940395355,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Headlamp",
+      "baseColor": "#FFE5AAFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Headlamp.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.7100000083446503,
+        "metallic": 0.0,
+        "emission": 1.149999976158142
+      }
+    },
+    {
+      "slot": "M_Flash26_Ink_Ivory",
+      "baseColor": "#EADECBFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Ink_Ivory.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.26999998092651367,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Ink_Orange",
+      "baseColor": "#FF8A29FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Ink_Orange.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.26999998092651367,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Interior",
+      "baseColor": "#2C303BFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Interior.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.3399999737739563,
+        "metallic": 0.009999999776482582,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Linkage",
+      "baseColor": "#585964FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Linkage.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.20999999344348907,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Marker_Lamp",
+      "baseColor": "#E98D26FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Marker_Lamp.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6399999856948853,
+        "metallic": 0.0,
+        "emission": 0.2199999988079071
+      }
+    },
+    {
+      "slot": "M_Flash26_Metal",
+      "baseColor": "#727079FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Metal.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.550000011920929,
+        "metallic": 0.41999998688697815,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Mirror",
+      "baseColor": "#747C8BFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/M_Flash72_Mirror.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.7999999970197678,
+        "metallic": 0.75,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Mirror_Housing",
+      "baseColor": "#FF7A00FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Mirror_Housing.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5200000107288361,
+        "metallic": 0.05000000074505806,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Nose_Paint",
+      "baseColor": "#FF7A00FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Nose_Paint.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5699999928474426,
+        "metallic": 0.019999999552965164,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Numbers",
+      "baseColor": "#18243DFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Numbers.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5200000107288361,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Pinstripe",
+      "baseColor": "#FF7A00FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Pinstripe.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5800000131130219,
+        "metallic": 0.029999999329447746,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rally_Lamp",
+      "baseColor": "#FFE19AFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rally_Lamp.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.7299999892711639,
+        "metallic": 0.0,
+        "emission": 1.5
+      }
+    },
+    {
+      "slot": "M_Flash26_Rear_Bumper",
+      "baseColor": "#3A3A3FFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rear_Bumper.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.07999999821186066,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rear_Deck_Stripe",
+      "baseColor": "#114A9BFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rear_Deck_Stripe.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6399999856948853,
+        "metallic": 0.09000000357627869,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rear_Panel",
+      "baseColor": "#FF7A00FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rear_Panel.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5699999928474426,
+        "metallic": 0.019999999552965164,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Reverse_Lamp",
+      "baseColor": "#D7D0BAFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Reverse_Lamp.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6599999964237213,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rim_Bolts",
+      "baseColor": "#CBC3BAFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rim_Bolts.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6100000143051147,
+        "metallic": 0.5,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rim_Center",
+      "baseColor": "#4E4B55FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rim_Center.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5600000023841858,
+        "metallic": 0.3499999940395355,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rim_Lip",
+      "baseColor": "#C5B5A3FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rim_Lip.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6299999952316284,
+        "metallic": 0.41999998688697815,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rim_Spokes",
+      "baseColor": "#ADA196FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rim_Spokes.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5600000023841858,
+        "metallic": 0.3700000047683716,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rocker_Paint",
+      "baseColor": "#FF7A00FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Rocker_Paint.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5200000107288361,
+        "metallic": 0.029999999329447746,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Roof_Stripe",
+      "baseColor": "#114A9BFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Roof_Stripe.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5699999928474426,
+        "metallic": 0.03999999910593033,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Roundel",
+      "baseColor": "#F2E5D6FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Roundel.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5399999916553497,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Roundel_Edge",
+      "baseColor": "#F06A13FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Roundel_Edge.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.550000011920929,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Seal",
+      "baseColor": "#272B34FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Seal.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.3399999737739563,
+        "metallic": 0.029999999329447746,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Seat",
+      "baseColor": "#343745FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Seat.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.23000001907348633,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Side_Stripe",
+      "baseColor": "#114A9BFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Side_Stripe.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5800000131130219,
+        "metallic": 0.03999999910593033,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Skid",
+      "baseColor": "#827872FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Skid.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5200000107288361,
+        "metallic": 0.44999998807907104,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Spoiler",
+      "baseColor": "#E9DCCBFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Spoiler.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5200000107288361,
+        "metallic": 0.07000000029802322,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Suspension",
+      "baseColor": "#D05B32FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Suspension.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5600000023841858,
+        "metallic": 0.20000000298023224,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Tail_Lamp",
+      "baseColor": "#ED3825FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Tail_Lamp.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.699999988079071,
+        "metallic": 0.0,
+        "emission": 0.44999998807907104
+      }
+    },
+    {
+      "slot": "M_Flash26_Team_Mark",
+      "baseColor": "#D75D13FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Team_Mark.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5200000107288361,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Tire",
+      "baseColor": "#23242AFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Tire.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.2200000286102295,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Tread",
+      "baseColor": "#292A30FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Tread.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.1899999976158142,
+        "metallic": 0.0,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Trim",
+      "baseColor": "#333644FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Trim.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.38999998569488525,
+        "metallic": 0.03999999910593033,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Underbody",
+      "baseColor": "#32343CFF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Underbody.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.30000001192092896,
+        "metallic": 0.15000000596046448,
+        "emission": 0.0
+      }
+    },
+    {
+      "slot": "M_Flash26_Wiper",
+      "baseColor": "#242731FF",
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/Flash26_RallyLivery/M_Flash26_Wiper.mat",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.4399999976158142,
+        "metallic": 0.03999999910593033,
+        "emission": 0.0
+      }
+    }
+  ],
+  "textureDependencies": [],
+  "lodScreenHeights": [],
+  "physics": {
+    "classification": "Decorative",
+    "collider": "None"
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry checked",
+  "inputSha256": "4383d212ae2350012d8789e0e60ab2532c6d044c14660b35536506bc950e9e43",
+  "fbxSha256": "4276577b90bb9328e955c50ef85047810dc2b04038365513b84f731d00bbc3b3"
+}

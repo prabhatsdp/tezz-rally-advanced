@@ -101,6 +101,20 @@ The controller accepts six assignable presets. Rally remains the Flash 72 defaul
 
 - [Updated MVP scene](../TezzRally/Assets/TezzRally/Scenes/TestLevels/MusafirRallyMVP.unity) · [Camera views](../Blender/Renders/Vehicles/Musafir_Flash72_MVP/CameraViews.png) · [Preset and control details](Validation/MUSAFIR_FLASH_72_MVP.md)
 
+## Completed · 14.5 Modern Rally Coupe test vehicle
+
+`Vehicle_ModernRallyCoupe_01` is the single planned and completed asset for this reference request. Pending IDs are none. Two supplied sheets informed the body, cabin and running gear. It uses plain satin gray paint, with 25,540 LOD0 and 14,552 LOD1 triangles. Blender reopen, topology, UVs and sampled tire clearances were checked. Unity Play Mode confirmed the imported geometry, material binding, wheel pivots and four wheel contacts. The report documents inferred dimensions, limits of the clearance checks, the budget exception and preserved workspace edits.
+
+- [Editable Blender model](../Blender/Assets/Vehicles/ModernRallyCoupe/Vehicle_ModernRallyCoupe_01.blend) · [Test-paint texture](../Blender/Textures/Vehicles/ModernRallyCoupe/T_ModernRallyCoupe_TestPaint.png) · [FBX](../Blender/Exports/Vehicles/Vehicle_ModernRallyCoupe_01.fbx) · [Manifest](../Blender/Exports/Vehicles/Vehicle_ModernRallyCoupe_01.asset.json)
+- [Unity prefab](../TezzRally/Assets/TezzRally/Prefabs/Vehicles/Vehicle_ModernRallyCoupe_01.prefab) · [Neutral showcase](../TezzRally/Assets/TezzRally/Scenes/Showcases/Vehicles/ModernRallyCoupeShowcase.unity) · [Blender and Unity previews](../Blender/Renders/Vehicles/ModernRallyCoupe/) · [Validation](Validation/MODERN_RALLY_COUPE.md)
+
+### Seamless low-poly refinement
+
+`Vehicle_ModernRallyCoupe_01_Refined` is the sole planned and completed ID for the revision. Pending IDs are none. Six 0.10 m comparison grids guided the taller roof and stance, shorter overhangs, reduced wing and fitted shell around lamps, wheel arches and the hatch. The body is a single closed, symmetric mesh in each LOD. The revised gray test model has 10,086 LOD0 and 4,938 LOD1 triangles. The shared 16 × 16 paint texture and earlier asset remain versionable. The validation report lists intentional reference dimension departures, the inspected renders, tire clearance samples, Unity checks and scope limitations.
+
+- [Refined Blender source](../Blender/Assets/Vehicles/ModernRallyCoupe/Vehicle_ModernRallyCoupe_01_Refined.blend) · [FBX](../Blender/Exports/Vehicles/Vehicle_ModernRallyCoupe_01_Refined.fbx) · [Manifest](../Blender/Exports/Vehicles/Vehicle_ModernRallyCoupe_01_Refined.asset.json) · [Unity prefab](../TezzRally/Assets/TezzRally/Prefabs/Vehicles/Vehicle_ModernRallyCoupe_01_Refined.prefab) · [Unity showcase](../TezzRally/Assets/TezzRally/Scenes/Showcases/Vehicles/ModernRallyCoupeShowcase_Refined.unity)
+- [All comparison grids](../Blender/Renders/Vehicles/ModernRallyCoupe_Refined/Comparisons/Grid_Overview.png) · [Blender and Unity previews](../Blender/Renders/Vehicles/ModernRallyCoupe_Refined/) · [Validation](Validation/MODERN_RALLY_COUPE_REFINEMENT.md)
+
 ## Next · 1.3 Autumn trees
 
 Plan `Tree_Autumn_01` (open branches), `Tree_Autumn_02` (dense fuller crown) and `Tree_Autumn_03` (small rounded crown), with the seven foliage treatments in the [inventory](ASSET_INVENTORY.md#13-autumn-trees). Add the finished prefabs to the shared vegetation showcase.
@@ -213,6 +227,7 @@ Each step’s planned IDs, treatments and source locators are in the [registry](
 - [ ] 14.2 Wheel assemblies
 - [ ] 14.3 Car liveries
 - [x] 14.4 Additional rally car variants (requested off-road buggy)
+- [x] 14.5 Modern Rally Coupe test vehicle
 
 ### Phase 15 · Environment compositions
 

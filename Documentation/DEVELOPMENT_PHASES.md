@@ -20,7 +20,7 @@ Work in the numbered sequence. Reuse vegetation, geology and terrain in roads an
 | 11 Railings, fences and barriers | 4 | 13 | 3 | 16 |
 | 12 Traffic signs and signals | 4 | 10 | 1 | 27 |
 | 13 Rally paddock | 4 | 25 | 6 | 19 |
-| 14 Rally cars | 4 | 24 | 7 | 8 |
+| 14 Rally cars | 5 | 25 | 7 | 8 |
 | 15 Environment compositions | 3 | 0 | 0 | 0 |
 | 16 Asset library validation | 2 | 0 | 0 | 0 |
 
@@ -125,6 +125,7 @@ The first 56 planned steps cover source assets or materials, including a conditi
 - **14.2 Wheel assemblies** · 6 meshes, 3 treatments
 - **14.3 Car liveries** · 5 treatments
 - **14.4 Additional rally car variants** · one off-road buggy requested from the separate vehicle sheet
+- **14.5 Modern Rally Coupe test vehicle** · one assembled coupe with two LODs and plain gray inspection paint, using the two separately supplied sheets
 
 ### Phase 15 · Environment compositions
 
