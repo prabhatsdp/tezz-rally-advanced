@@ -50,9 +50,9 @@ namespace TezzRally.Editor
         private static void Validate()
         {
             var driver = Object.FindAnyObjectByType<MusafirBumpStopLabDriver>();
-            Require(driver && driver.Vehicle && driver.Vehicle.WheelCount == 4, "The trim scene must keep the drivable lab truck.");
+            var car = driver ? driver.Vehicle as MusafirBumpStopLabController : null;
+            Require(car && car.WheelCount == 4, "The trim scene must keep the drivable manual vehicle.");
             driver.enabled = false;
-            var car = driver.Vehicle;
             var rig = car.GetComponent<MusafirBumpStopLabVisuals>();
             var wipers = car.GetComponentInChildren<MusafirWindshieldWipers>();
             var customizer = car.GetComponentInChildren<VehicleColorCustomizer>();
@@ -110,15 +110,7 @@ namespace TezzRally.Editor
             finally { InputSystem.RemoveDevice(keyboard); }
 
             foreach (var body in car.GetComponentsInChildren<Rigidbody>()) body.interpolation = RigidbodyInterpolation.None;
-            driver.ResetAt(0);
-            Physics.SyncTransforms();
-            for (int i = 0; i < 70; i++) Tick();
-            float entry = car.Body.position.z;
-            car.SetDriverInput(0, 1, 0, false);
-            for (int i = 0; i < 90; i++) Tick();
-            Require(car.Body.position.z > entry + 2 && Mathf.Abs(car.GetWheelRpm(0)) > 30,
-                "The copied vehicle should still drive and spin the wheels.");
-            Debug.Log("TEZZ New trim kept all color bindings, five printed tires, and normal driving and wheel spin.");
+            ValidateDrive(car, driver, Tick);
 
             var args = Environment.GetCommandLineArgs();
             int capture = Array.IndexOf(args, "-tezzRallyTrimViews");
@@ -154,6 +146,145 @@ namespace TezzRally.Editor
                 Physics.Simulate(Dt);
                 car.SendMessage("LateUpdate");
                 rig.UpdatePose();
+            }
+        }
+
+        private static void ValidateDrive(MusafirBumpStopLabController car, MusafirBumpStopLabDriver driver, Action tick)
+        {
+            var serialized = new SerializedObject(car);
+            var gears = serialized.FindProperty("forwardGears");
+            var first = gears.GetArrayElementAtIndex(0);
+            var firstRamp = first.FindPropertyRelative("torqueRampUpTime");
+            var firstLimit = first.FindPropertyRelative("maxForwardAcceleration");
+            float ramp = firstRamp.floatValue;
+            float limit = firstLimit.floatValue;
+            Require(ramp > 0 && limit > 0, "The playground must inherit the first gear's launch settings.");
+            for (int i = 1; i < gears.arraySize; i++)
+            {
+                var previous = gears.GetArrayElementAtIndex(i - 1);
+                var next = gears.GetArrayElementAtIndex(i);
+                Require(next.FindPropertyRelative("torqueRampUpTime").floatValue < previous.FindPropertyRelative("torqueRampUpTime").floatValue &&
+                    next.FindPropertyRelative("maxForwardAcceleration").floatValue > previous.FindPropertyRelative("maxForwardAcceleration").floatValue,
+                    "Higher gears should have a shorter ramp and allow stronger acceleration.");
+            }
+
+            var unrestricted = LaunchWithoutLimits(firstRamp, firstLimit, 1, 1);
+            var tuned = Launch(1);
+            var second = Launch(2);
+            var third = Launch(3);
+            Debug.Log($"TEZZ Launch with the limits off and on: first-step wheel torque {unrestricted.torque:F0} → {tuned.torque:F0} Nm; " +
+                $"peak chassis vertical speed in the first 0.4 s {unrestricted.verticalSpeed:F3} → {tuned.verticalSpeed:F3} m/s; " +
+                $"gears 1–3 average acceleration {tuned.acceleration:F2}, {second.acceleration:F2}, {third.acceleration:F2} m/s².");
+            Require(tuned.torque < unrestricted.torque * .2f && tuned.acceleration <= limit + .5f &&
+                tuned.acceleration < second.acceleration && second.acceleration < third.acceleration,
+                "First must start gently and the next two gears must accelerate progressively faster on level pavement.");
+
+            var reverseRamp = serialized.FindProperty("reverseTorqueRampUpTime");
+            var reverseLimit = serialized.FindProperty("maxReverseAcceleration");
+            Require(reverseRamp.floatValue > 0 && reverseLimit.floatValue > 0, "The playground must inherit the reverse launch settings.");
+            var unrestrictedReverse = LaunchWithoutLimits(reverseRamp, reverseLimit, 3, -1);
+            var reverse = Launch(3, -1);
+            Debug.Log($"TEZZ Reverse launch with the limits off and on: first-step wheel torque {unrestrictedReverse.torque:F0} → " +
+                $"{reverse.torque:F0} Nm; tuned average acceleration {reverse.acceleration:F2} m/s².");
+            Require(reverse.torque < unrestrictedReverse.torque * .2f &&
+                Mathf.Abs(reverse.acceleration - reverseLimit.floatValue) < .5f,
+                "Reverse must use its own ramp and acceleration limit with a higher forward gear selected.");
+
+            Transform hill = driver.Stations.Single(station => station.label == "28 Degree Hill").spawn;
+            const float crest = 26.5f;
+            car.ResetPose(hill.position + hill.forward * 8, hill.rotation);
+            Physics.SyncTransforms();
+            for (int i = 0; i < 70; i++) tick();
+            car.SetDriverInput(0, 1, 0);
+            for (int i = 0; i < 650 && HillDistance() < crest; i++) tick();
+            Require(HillDistance() >= crest, "The tuned first gear must still drive onto and crest the grade from the approach.");
+            Debug.Log($"TEZZ Climb from the approach in first: reached z={HillDistance():F2} m on the 28° course hill.");
+
+            Vector3 aboveMidpoint = hill.position + hill.forward * 19.5f + Vector3.up * 10;
+            Require(Physics.Raycast(aboveMidpoint, Vector3.down, out var slope, 20, LayerMask.GetMask("RallyEnvironment")) &&
+                Mathf.Abs(Vector3.Angle(slope.normal, Vector3.up) - 28) < 1, "The restart must use the authored grade.");
+            RestartOnHill(1);
+            RestartOnHill(-1);
+
+            float HillDistance() => Vector3.Dot(car.Body.position - hill.position, hill.forward);
+
+            void RestartOnHill(int direction)
+            {
+                var rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(hill.forward * direction, slope.normal), slope.normal);
+                car.ResetPose(slope.point + Vector3.up * .045f, rotation);
+                Physics.SyncTransforms();
+                var bodies = car.GetComponentsInChildren<Rigidbody>();
+                // Hold the rig in place while the suspension settles, then release it into full gravity for the launch.
+                Vector3 hold = -Vector3.ProjectOnPlane(Physics.gravity, slope.normal);
+                for (int i = 0; i < 75; i++)
+                {
+                    foreach (var part in bodies) part.AddForce(hold, ForceMode.Acceleration);
+                    tick();
+                }
+                Require(car.GroundedWheels == 4 && Mathf.Abs(car.ForwardSpeed) < .15f,
+                    $"The vehicle must settle on the grade. Found {car.GroundedWheels} contacts at {car.ForwardSpeed:F2} m/s.");
+                float minimumSpeed = 0;
+                float startHeight = car.Body.position.y;
+                car.SetDriverInput(0, direction, 0);
+                for (int i = 0; i < 325 && HillDistance() < crest; i++)
+                {
+                    tick();
+                    minimumSpeed = Mathf.Min(minimumSpeed, direction * car.ForwardSpeed);
+                }
+                float distance = HillDistance();
+                float rise = car.Body.position.y - startHeight;
+                string gearName = direction > 0 ? "first" : "reverse";
+                Debug.Log($"TEZZ 28° standing restart in {gearName}: reached z={distance:F2} m, gained {rise:F2} m of elevation, " +
+                    $"lowest uphill speed {minimumSpeed:F2} m/s.");
+                Require(distance >= crest && rise > 2 && minimumSpeed > -.35f,
+                    $"The vehicle must still restart and crest the 28° hill in {gearName} without significant rollback.");
+            }
+
+            (float torque, float acceleration, float verticalSpeed) LaunchWithoutLimits(
+                SerializedProperty rampProperty, SerializedProperty limitProperty, int gear, int direction)
+            {
+                float initialRamp = rampProperty.floatValue;
+                float initialLimit = limitProperty.floatValue;
+                rampProperty.floatValue = limitProperty.floatValue = 0;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                var result = Launch(gear, direction);
+                rampProperty.floatValue = initialRamp;
+                limitProperty.floatValue = initialLimit;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                return result;
+            }
+
+            (float torque, float acceleration, float verticalSpeed) Launch(int gear, int direction = 1)
+            {
+                Transform lane = driver.Stations[0].spawn;
+                float start = direction < 0 ? 16 : 0;
+                car.ResetPose(lane.position + lane.forward * start, lane.rotation);
+                Physics.SyncTransforms();
+                for (int i = 0; i < 70; i++) tick();
+                for (int i = 1; i < gear; i++)
+                {
+                    car.ShiftBy(1);
+                    for (int step = 0; step < 50 && car.IsShifting; step++) tick();
+                }
+                Require(car.SelectedForwardGear == gear && car.GroundedWheels == 4, "Each launch must start in the requested gear on level ground.");
+                Vector3 entry = car.Body.position;
+                car.SetDriverInput(0, direction, 0);
+                tick();
+                Require(car.IsReversing == (direction < 0), "The launch must use the requested direction.");
+                float torque = direction * Enumerable.Range(0, 4).Sum(car.GetWheelTorque);
+                float verticalSpeed = 0;
+                for (int i = 1; i < 20; i++)
+                {
+                    tick();
+                    verticalSpeed = Mathf.Max(verticalSpeed, Mathf.Abs(car.Body.linearVelocity.y));
+                }
+                float earlySpeed = car.ForwardSpeed;
+                for (int i = 0; i < 25; i++) tick();
+                float acceleration = direction * (car.ForwardSpeed - earlySpeed) / (25 * Dt);
+                for (int i = 0; i < 75; i++) tick();
+                Require(direction * Vector3.Dot(car.Body.position - entry, lane.forward) > 2 && Mathf.Abs(car.GetWheelRpm(0)) > 30,
+                    "The vehicle should drive and spin the wheels in each tested gear.");
+                return (torque, acceleration, verticalSpeed);
             }
         }
 

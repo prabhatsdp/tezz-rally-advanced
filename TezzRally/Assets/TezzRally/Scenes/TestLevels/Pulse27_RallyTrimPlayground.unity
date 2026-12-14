@@ -2245,7 +2245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133863cbee6eb4f1cb41d2da118bd78f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TezzRally.MusafirSurface
-  profile: {fileID: 11400000, guid: 72af8730ad17f4234a9ec9e01d032636, type: 2}
+  profile: {fileID: 11400000, guid: 6326e54656b824ff5b95d9c49d2f755f, type: 2}
 --- !u!23 &343717238
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5852,6 +5852,14 @@ PrefabInstance:
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.fullSteeringReductionSpeed
       value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: forwardGears.Array.data[0].pullMultiplier
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: forwardGears.Array.data[1].pullMultiplier
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: forwardGears.Array.data[0].topSpeedFraction

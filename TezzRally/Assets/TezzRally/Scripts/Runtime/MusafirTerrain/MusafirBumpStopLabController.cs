@@ -16,11 +16,19 @@ namespace TezzRally
             [Min(0)]
             [Tooltip("How strongly the vehicle pulls in this gear. Higher helps it get moving or climb. Lower makes the same throttle input gentler. Tire grip still limits the pull.")]
             public float pullMultiplier;
+            [Min(0)]
+            [Tooltip("Seconds for forward drive torque to build from zero to full on level ground. Hills can get the torque needed to counter gravity sooner. Zero applies torque immediately.")]
+            public float torqueRampUpTime;
+            [Min(0)]
+            [Tooltip("Target limit for powered acceleration along the ground in m/s². The motor can use extra torque on hills. Zero disables the limit.")]
+            public float maxForwardAcceleration;
 
             public ForwardGear(float topSpeedFraction, float pullMultiplier)
             {
                 this.topSpeedFraction = topSpeedFraction;
                 this.pullMultiplier = pullMultiplier;
+                torqueRampUpTime = 0;
+                maxForwardAcceleration = 0;
             }
         }
 
@@ -30,6 +38,10 @@ namespace TezzRally
             new(.36f, 1.15f), new(.50f, 1.05f), new(.64f, .95f),
             new(.78f, .85f), new(.90f, .77f), new(1f, .70f)
         };
+        [SerializeField, Min(0), Tooltip("Seconds for reverse drive torque to build from zero to full on level ground. Hills can get the torque needed to counter gravity sooner. Zero applies reverse torque immediately.")]
+        private float reverseTorqueRampUpTime;
+        [SerializeField, Min(0), Tooltip("Target limit for powered reverse acceleration along the ground in m/s². The motor can use extra torque when backing uphill. Zero disables the limit.")]
+        private float maxReverseAcceleration;
         [SerializeField, Range(0, 1), Tooltip("Seconds of interrupted power during a forward gear change. Lower makes shifts quicker. Higher gives a longer pause before the truck pulls again.")]
         private float shiftDuration = .18f;
         [SerializeField, Min(0), Tooltip("How much the motor slows the truck when you lift off the throttle. Higher slows it more, especially in lower gears. Set to zero if you want it to coast freely.")]
@@ -58,6 +70,13 @@ namespace TezzRally
         private int forwardGear = 1;
         private int requestedGear = 1;
         private float shiftRemaining;
+        private float appliedMotorForce, resistanceAcceleration, previousGradeAcceleration;
+        private Vector3 previousGroundVelocity;
+        private bool hasAccelerationSample;
+        private bool responseReversing;
+
+        private ForwardGear CurrentGear => forwardGears is { Length: > 0 }
+            ? forwardGears[forwardGear - 1] : new ForwardGear(1, 1);
 
         public int ForwardGearCount => Mathf.Max(1, forwardGears?.Length ?? 0);
         public int SelectedForwardGear => forwardGear;
@@ -67,7 +86,11 @@ namespace TezzRally
         public float EngineRpm { get; private set; }
 
         private void OnEnable() => wheelSteering?.Enable();
-        private void OnDisable() => wheelSteering?.Disable();
+        private void OnDisable()
+        {
+            wheelSteering?.Disable();
+            ResetMotorResponse();
+        }
 
         public float ReadSteeringWheel()
         {
@@ -96,6 +119,7 @@ namespace TezzRally
             shiftRemaining = 0;
             IsReversing = false;
             EngineRpm = idleRpm;
+            ResetMotorResponse();
         }
 
         protected override float SteeringLimitAtSpeed(MusafirVehicleTuning settings, float speed)
@@ -113,7 +137,7 @@ namespace TezzRally
             shiftRemaining = Mathf.Max(0, shiftRemaining - deltaTime);
             requestedGear = Mathf.Clamp(requestedGear, 1, ForwardGearCount);
             forwardGear = Mathf.Clamp(IsShifting ? forwardGear : requestedGear, 1, ForwardGearCount);
-            var gear = forwardGears is { Length: > 0 } ? forwardGears[forwardGear - 1] : new ForwardGear(1, 1);
+            var gear = CurrentGear;
             IsReversing = throttle < 0 || (throttle == 0 && speed < -.35f);
             float limit = IsReversing ? settings.reverseSpeed : settings.forwardSpeed * Mathf.Clamp(gear.topSpeedFraction, .05f, 1);
             float rimSpeed = Mathf.Max(Mathf.Abs(speed), FastestDrivenTireSpeed());
@@ -126,6 +150,66 @@ namespace TezzRally
                 coast = engineBrakeForce * (IsReversing ? 1 : gear.pullMultiplier) * Mathf.InverseLerp(.3f, 3, Mathf.Abs(speed));
             float pull = IsReversing ? 1 : IsShifting ? 0 : gear.pullMultiplier;
             return (limit, pull, coast);
+        }
+
+        protected override float ShapeMotorForce(float requestedForce, float fullForce, float mass, bool braking, float dt)
+        {
+            bool reversing = requestedForce < 0;
+            var gear = CurrentGear;
+            float rampTime = reversing ? reverseTorqueRampUpTime : gear.torqueRampUpTime;
+            float accelerationLimit = reversing ? maxReverseAcceleration : gear.maxForwardAcceleration;
+            if (requestedForce == 0 || (rampTime <= 0 && accelerationLimit <= 0))
+            {
+                ResetMotorResponse();
+                return requestedForce;
+            }
+
+            if (responseReversing != reversing) ResetMotorResponse();
+            responseReversing = reversing;
+            float direction = reversing ? -1 : 1;
+            bool grounded = TryGetGroundDriveMotion(out Vector3 heading, out Vector3 velocity);
+            heading *= direction;
+            float gradeAcceleration = grounded ? Vector3.Dot(Physics.gravity, heading) : 0;
+            float targetForce = Mathf.Abs(requestedForce);
+            bool limitAcceleration = grounded && accelerationLimit > 0;
+            bool measureAcceleration = limitAcceleration && !braking;
+            if (measureAcceleration && hasAccelerationSample)
+            {
+                float measuredAcceleration = Vector3.Dot(velocity - previousGroundVelocity, heading) / dt;
+                // Estimate the load the drivetrain is pulling against beyond gravity, such as tire and rolling losses.
+                float observedResistance = appliedMotorForce / mass + previousGradeAcceleration - measuredAcceleration;
+                float availableAcceleration = fullForce / mass;
+                resistanceAcceleration = Mathf.Lerp(resistanceAcceleration,
+                    Mathf.Clamp(observedResistance, -availableAcceleration, availableAcceleration), 1 - Mathf.Exp(-dt / .18f));
+            }
+            else
+                resistanceAcceleration = 0;
+
+            if (limitAcceleration)
+            {
+                float allowedForce = mass * Mathf.Max(0, accelerationLimit - gradeAcceleration + resistanceAcceleration);
+                targetForce = Mathf.Min(targetForce, allowedForce);
+            }
+
+            if (rampTime > 0)
+            {
+                // Let uphill launches use the force needed against gravity before ramping the extra drive force.
+                float gradeSupport = Mathf.Max(0, -gradeAcceleration * mass);
+                float rise = fullForce * dt / rampTime;
+                targetForce = Mathf.Min(targetForce, Mathf.Max(appliedMotorForce, gradeSupport) + rise);
+            }
+
+            hasAccelerationSample = measureAcceleration;
+            previousGroundVelocity = velocity;
+            previousGradeAcceleration = gradeAcceleration;
+            appliedMotorForce = targetForce;
+            return targetForce * direction;
+        }
+
+        private void ResetMotorResponse()
+        {
+            appliedMotorForce = resistanceAcceleration = 0;
+            hasAccelerationSample = false;
         }
     }
 }

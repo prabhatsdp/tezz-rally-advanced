@@ -3495,16 +3495,30 @@ MonoBehaviour:
   forwardGears:
   - topSpeedFraction: 0.36
     pullMultiplier: 1.15
+    torqueRampUpTime: 0.65
+    maxForwardAcceleration: 1.6
   - topSpeedFraction: 0.5
     pullMultiplier: 1.05
+    torqueRampUpTime: 0.45
+    maxForwardAcceleration: 2.6
   - topSpeedFraction: 0.64
     pullMultiplier: 0.95
+    torqueRampUpTime: 0.28
+    maxForwardAcceleration: 3.8
   - topSpeedFraction: 0.78
     pullMultiplier: 0.85
+    torqueRampUpTime: 0.2
+    maxForwardAcceleration: 5
   - topSpeedFraction: 0.9
     pullMultiplier: 0.77
+    torqueRampUpTime: 0.14
+    maxForwardAcceleration: 6
   - topSpeedFraction: 1
     pullMultiplier: 0.7
+    torqueRampUpTime: 0.1
+    maxForwardAcceleration: 7
+  reverseTorqueRampUpTime: 0.65
+  maxReverseAcceleration: 1.6
   shiftDuration: 0.18
   engineBrakeForce: 420
   idleRpm: 850

@@ -357,6 +357,31 @@ namespace TezzRally
             MusafirVehicleTuning settings, float throttle, float brake, bool parkBrake, float speed, float dt) =>
             (throttle < 0 ? settings.reverseSpeed : settings.forwardSpeed, 1, 0);
 
+        protected virtual float ShapeMotorForce(float requestedForce, float fullForce, float mass, bool braking, float dt) =>
+            requestedForce;
+
+        protected bool TryGetGroundDriveMotion(out Vector3 heading, out Vector3 velocity)
+        {
+            Vector3 normal = Vector3.zero;
+            foreach (var wheel in state)
+                if (wheel.contact.ground && wheel.load >= 5)
+                    normal += wheel.contact.normal * wheel.load;
+
+            heading = normal.sqrMagnitude > 0
+                ? Vector3.ProjectOnPlane(body.rotation * Vector3.forward, normal).normalized
+                : Vector3.zero;
+            velocity = Vector3.zero;
+            if (heading == Vector3.zero) return false;
+
+            // The suspension moves the chassis and axle bodies relative to one another.
+            // Use their combined velocity to avoid treating suspension movement as acceleration.
+            var front = wheels[0].axle;
+            var rear = wheels[2].axle;
+            velocity = (body.linearVelocity * body.mass + front.linearVelocity * front.mass + rear.linearVelocity * rear.mass) /
+                (body.mass + front.mass + rear.mass);
+            return true;
+        }
+
         protected float FastestDrivenTireSpeed()
         {
             float speed = 0;
@@ -375,7 +400,6 @@ namespace TezzRally
                 tuning.steeringResponse * 100 * dt);
             var (limit, gain, coastBrake) = ResolvePowertrain(tuning, driveInput, brakeInput, handbrake, speed, dt);
             limit = Mathf.Max(.2f, limit / RangeRatio);
-            float motor = DirectionalMotor(limit, gain * RangeRatio, speed) * radius;
             if (tuning.downforceAt100Kph > 0 && (body.rotation * Vector3.up).y > .35f)
                 body.AddForce(-Vector3.up * (tuning.downforceAt100Kph * Mathf.Pow(speed * .036f, 2)));
 
@@ -414,7 +438,12 @@ namespace TezzRally
                 ApplySuspension(i, dt);
             }
 
-            DistributeTorque(motor);
+            float driveGain = gain * RangeRatio;
+            float fullForce = tuning.driveForce * driveGain;
+            float speedFade = 1 - Mathf.InverseLerp(limit * .70f, limit, speed * Mathf.Sign(driveInput));
+            float requestedForce = tuning.driveForce * driveInput * driveGain * speedFade;
+            float motorForce = ShapeMotorForce(requestedForce, fullForce, tuning.mass, brakeInput > 0 || handbrake, dt);
+            DistributeTorque(motorForce * radius);
             float inertia = Mathf.Max(.05f, tuning.wheelInertia);
             for (int i = 0; i < state.Length; i++)
             {
@@ -474,9 +503,6 @@ namespace TezzRally
             }
             if (coupled) CoupleLockedWheels();
         }
-
-        private float DirectionalMotor(float limit, float multiplier, float speed) => tuning.driveForce * driveInput * multiplier *
-            (1 - Mathf.InverseLerp(limit * .70f, limit, speed * Mathf.Sign(driveInput)));
 
         private float TireGrip(MusafirTerrainProfile surface) => tire ? tire.Grip(surface ? surface.kind : MusafirTerrainProfile.SurfaceKind.Hard) : 1;
 
