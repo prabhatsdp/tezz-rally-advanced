@@ -31,6 +31,8 @@ namespace TezzRally
         }
 
         [SerializeField] private Channel[] channels = Array.Empty<Channel>();
+        [SerializeField] private Renderer[] tireLettering = Array.Empty<Renderer>();
+        [SerializeField] private bool showTireLettering = true;
         private MaterialPropertyBlock block;
         private bool needsApply;
 
@@ -50,6 +52,18 @@ namespace TezzRally
             channels[index].color = color;
             if (isActiveAndEnabled)
                 Apply();
+        }
+
+        public void ConfigureTireLettering(Renderer[] renderers)
+        {
+            tireLettering = renderers ?? Array.Empty<Renderer>();
+            ApplyTireLettering();
+        }
+
+        public void SetTireLetteringVisible(bool visible)
+        {
+            showTireLettering = visible;
+            ApplyTireLettering();
         }
 
         public void ResetColors()
@@ -75,6 +89,7 @@ namespace TezzRally
         private void Apply(bool useDefaults)
         {
             needsApply = false;
+            ApplyTireLettering();
             block ??= new MaterialPropertyBlock();
             foreach (var channel in channels)
             {
@@ -113,6 +128,13 @@ namespace TezzRally
                     renderer.SetPropertyBlock(block, binding.materialSlot);
                 }
             }
+        }
+
+        private void ApplyTireLettering()
+        {
+            foreach (var renderer in tireLettering)
+                if (renderer)
+                    renderer.forceRenderingOff = !showTireLettering;
         }
     }
 }

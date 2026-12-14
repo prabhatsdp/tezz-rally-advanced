@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "assetId": "Flash26_RallyCoupe",
+  "assetName": "Flash 26 Rally Coupe",
+  "category": "Vehicles",
+  "sourceBlenderFile": "Blender/Assets/Vehicles/Flash26/Flash26_RallyCoupe.blend",
+  "references": [
+    {
+      "file": "References/Images/Models/PULSE 27 and FLASH 42 Rally Reference Sheet.png",
+      "rowAndApproximateX": "Lower coupe views"
+    }
+  ],
+  "exportedFile": "Blender/Exports/Vehicles/Flash26_RallyCoupe.fbx",
+  "unityModelPath": "Assets/TezzRally/Art/Models/Vehicles/Flash26_RallyCoupe.fbx",
+  "unityPrefabPath": "Assets/TezzRally/Prefabs/Vehicles/Flash26_RallyCoupe.prefab",
+  "blenderDimensions": {
+    "x": 1.75,
+    "y": 3.999000072479248,
+    "z": 1.4829480648040771
+  },
+  "unityDimensions": {
+    "x": 1.75,
+    "y": 1.4829480648040771,
+    "z": 3.999000072479248
+  },
+  "triangleCount": 35582,
+  "requireUv": false,
+  "materials": [
+    {
+      "slot": "M_Flash26_Axle",
+      "baseColor": "#444651FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.42000000000000004,
+        "metallic": 0.23,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Body",
+      "baseColor": "#eadccaFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.61,
+        "metallic": 0.08,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Bonnet_Stripe",
+      "baseColor": "#245285FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5800000000000001,
+        "metallic": 0.04,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Brake",
+      "baseColor": "#6e6268FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.47,
+        "metallic": 0.24,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Exhaust",
+      "baseColor": "#9c9292FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.63,
+        "metallic": 0.52,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Flare",
+      "baseColor": "#30333eFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999999999999996,
+        "metallic": 0.04,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Front_Bumper",
+      "baseColor": "#36333aFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999999999999996,
+        "metallic": 0.08,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Gauge",
+      "baseColor": "#b7b0a0FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5,
+        "metallic": 0.05,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Glass",
+      "baseColor": "#434d616B",
+      "finish": {
+        "surface": "Transparent",
+        "smoothness": 0.85,
+        "metallic": 0,
+        "emission": 0
+      },
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/M_Flash72_Glass_Clear.mat"
+    },
+    {
+      "slot": "M_Flash26_Grille",
+      "baseColor": "#20232bFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.35,
+        "metallic": 0.04,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Handle",
+      "baseColor": "#55535aFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5800000000000001,
+        "metallic": 0.35,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Headlamp",
+      "baseColor": "#ffe5aaFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.71,
+        "metallic": 0,
+        "emission": 1.15
+      }
+    },
+    {
+      "slot": "M_Flash26_Ink_Ivory",
+      "baseColor": "#eadecbFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.27,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Ink_Orange",
+      "baseColor": "#ed843fFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.27,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Interior",
+      "baseColor": "#2c303bFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.33999999999999997,
+        "metallic": 0.01,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Linkage",
+      "baseColor": "#585964FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999999999999996,
+        "metallic": 0.21,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Marker_Lamp",
+      "baseColor": "#e98d26FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.64,
+        "metallic": 0,
+        "emission": 0.22
+      }
+    },
+    {
+      "slot": "M_Flash26_Metal",
+      "baseColor": "#727079FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.55,
+        "metallic": 0.42,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Mirror",
+      "baseColor": "#747c8bFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.8,
+        "metallic": 0.75,
+        "emission": 0
+      },
+      "unityMaterialPath": "Assets/TezzRally/Art/Materials/Vehicles/M_Flash72_Mirror.mat"
+    },
+    {
+      "slot": "M_Flash26_Mirror_Housing",
+      "baseColor": "#f47a1bFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.52,
+        "metallic": 0.05,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Nose_Paint",
+      "baseColor": "#e97124FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5700000000000001,
+        "metallic": 0.02,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Numbers",
+      "baseColor": "#212638FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.52,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Pinstripe",
+      "baseColor": "#f67c16FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5800000000000001,
+        "metallic": 0.03,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rally_Lamp",
+      "baseColor": "#ffe19aFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.73,
+        "metallic": 0,
+        "emission": 1.5
+      }
+    },
+    {
+      "slot": "M_Flash26_Rear_Bumper",
+      "baseColor": "#35323bFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.44999999999999996,
+        "metallic": 0.08,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rear_Panel",
+      "baseColor": "#e96423FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5700000000000001,
+        "metallic": 0.02,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Reverse_Lamp",
+      "baseColor": "#d7d0baFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.6599999999999999,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rim_Bolts",
+      "baseColor": "#cbc3baFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.61,
+        "metallic": 0.5,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rim_Center",
+      "baseColor": "#4e4b55FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.56,
+        "metallic": 0.35,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rim_Lip",
+      "baseColor": "#c5b5a3FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.63,
+        "metallic": 0.42,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rim_Spokes",
+      "baseColor": "#ada196FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.56,
+        "metallic": 0.37,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Rocker_Paint",
+      "baseColor": "#f27922FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.52,
+        "metallic": 0.03,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Roof_Stripe",
+      "baseColor": "#294d7bFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5700000000000001,
+        "metallic": 0.04,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Roundel",
+      "baseColor": "#f4e7d6FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.54,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Roundel_Edge",
+      "baseColor": "#e86625FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.55,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Seal",
+      "baseColor": "#272b34FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.33999999999999997,
+        "metallic": 0.03,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Seat",
+      "baseColor": "#343745FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.22999999999999998,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Seat_Insert",
+      "baseColor": "#5c5051FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.27,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Side_Stripe",
+      "baseColor": "#214b77FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.5800000000000001,
+        "metallic": 0.04,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Skid",
+      "baseColor": "#827872FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.52,
+        "metallic": 0.45,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Spoiler",
+      "baseColor": "#e6d5bdFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.52,
+        "metallic": 0.07,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Suspension",
+      "baseColor": "#d05b32FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.56,
+        "metallic": 0.2,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Tail_Lamp",
+      "baseColor": "#ed3825FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.7,
+        "metallic": 0,
+        "emission": 0.45
+      }
+    },
+    {
+      "slot": "M_Flash26_Team_Mark",
+      "baseColor": "#dc6829FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.52,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Tire",
+      "baseColor": "#23242aFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.21999999999999997,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Tow",
+      "baseColor": "#b54b35FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.54,
+        "metallic": 0.18,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Tread",
+      "baseColor": "#292a30FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.18999999999999995,
+        "metallic": 0,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Trim",
+      "baseColor": "#333644FF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.39,
+        "metallic": 0.04,
+        "emission": 0
+      }
+    },
+    {
+      "slot": "M_Flash26_Underbody",
+      "baseColor": "#32343cFF",
+      "finish": {
+        "surface": "Opaque",
+        "smoothness": 0.30000000000000004,
+        "metallic": 0.15,
+        "emission": 0
+      }
+    }
+  ],
+  "textureDependencies": [],
+  "lodScreenHeights": [],
+  "physics": {
+    "classification": "Decorative",
+    "collider": "None"
+  },
+  "generationStatus": "Exported",
+  "validationStatus": "Blender geometry preflight passed",
+  "inputSha256": "baabf4b97ebfa2888e377cb5921878b9bbf276e9e689610facf58030c25dc5e7",
+  "fbxSha256": "d25275e6afeb9dbfcd045a307e5b297fc942fcb7d05e321cddbb3f08004d0d67"
+}

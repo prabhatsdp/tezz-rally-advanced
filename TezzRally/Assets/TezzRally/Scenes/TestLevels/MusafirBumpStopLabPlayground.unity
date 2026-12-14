@@ -5811,7 +5811,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 077020b644574e89a863757bc79b2c1b, type: 3}
       propertyPath: customTuning.reboundDamping
-      value: 3000
+      value: 6000
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 077020b644574e89a863757bc79b2c1b, type: 3}
       propertyPath: customTuning.lateralStiffness
@@ -5831,7 +5831,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 077020b644574e89a863757bc79b2c1b, type: 3}
       propertyPath: customTuning.compressionDamping
-      value: 2000
+      value: 3000
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 077020b644574e89a863757bc79b2c1b, type: 3}
       propertyPath: customTuning.airborneExtensionSpeed

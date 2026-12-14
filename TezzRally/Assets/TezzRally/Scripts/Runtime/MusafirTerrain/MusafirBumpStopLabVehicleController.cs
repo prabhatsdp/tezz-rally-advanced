@@ -46,6 +46,8 @@ namespace TezzRally
         [SerializeField] private Wheel[] wheels = Array.Empty<Wheel>();
         [SerializeField, Tooltip("Physical width, radius, shoulder shape and terrain grip. Choose a tire before Play Mode.")]
         private MusafirOffRoadTire tire;
+        [SerializeField, Tooltip("Width (X) and radius (Y) of the modeled tire in metres. Used as the baseline when a tire profile changes its size.")]
+        private Vector2 authoredTireSize = new(.33f, .455f);
         [SerializeField, Range(0, 55), Tooltip("The front wheel angle allowed by the body and steering linkage.")]
         private float steeringLimit = 30;
 
@@ -56,7 +58,7 @@ namespace TezzRally
         [Header("Suspension Fit (cm)")]
         [SerializeField, Range(-20, 20), Tooltip("Moves the body relative to the wheels. Negative brings the arches closer to the tires. Positive raises the body. In Play Mode press R to apply all three suspension fit settings.")]
         private float rideHeightOffsetCm = -5;
-        [SerializeField, Range(4, 24), Tooltip("Sets upward wheel travel independently of ride height. Increase it to give the suspension more room to absorb bumps. Check tire and axle clearance at full compression and steering. Press R in Play Mode to apply.")]
+        [SerializeField, Range(1, 24), Tooltip("Sets upward wheel travel independently of ride height. Increase it to give the suspension more room to absorb bumps. Check tire and axle clearance at full compression and steering. Press R in Play Mode to apply.")]
         private float compressionTravelCm = 12.5f;
         [SerializeField, Range(8, 28), Tooltip("How far a wheel can hang down from neutral. More helps the tire reach holes and ruts. Less keeps the wheel closer to the body when it lifts.")]
         private float droopTravelCm = 23.5f;
@@ -91,7 +93,7 @@ namespace TezzRally
         private bool poseInitialized;
 
         public float RideHeightOffset => Mathf.Clamp(rideHeightOffsetCm, -20, 20) * .01f;
-        public float CompressionTravel => Mathf.Clamp(compressionTravelCm, 4, 24) * .01f;
+        public float CompressionTravel => Mathf.Clamp(compressionTravelCm, 1, 24) * .01f;
         public float DroopTravel => Mathf.Clamp(droopTravelCm, 8, 28) * .01f;
 
         public Rigidbody Body => body;
@@ -198,7 +200,9 @@ namespace TezzRally
                 collider.contactOffset = .006f;
                 collider.providesContacts = true;
                 Transform rim = Array.Find(w.visual.GetComponentsInChildren<Transform>(), part => part.name.Contains("_Rim_"));
-                Vector3 tireScale = new Vector3(width / .33f, radius / .455f, radius / .455f);
+                float visualWidth = width / Mathf.Max(.01f, authoredTireSize.x);
+                float visualRadius = radius / Mathf.Max(.01f, authoredTireSize.y);
+                var tireScale = new Vector3(visualWidth, visualRadius, visualRadius);
                 w.visual.localScale = Vector3.Scale(w.visual.localScale, tireScale);
                 if (rim)
                     rim.localScale = Vector3.Scale(rim.localScale, new Vector3(1 / tireScale.x, 1 / tireScale.y, 1 / tireScale.z));

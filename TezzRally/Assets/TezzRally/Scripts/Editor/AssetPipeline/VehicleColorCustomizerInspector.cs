@@ -12,13 +12,18 @@ namespace TezzRally.Editor
         {
             serializedObject.Update();
             var channels = serializedObject.FindProperty("channels");
+            var tireLettering = serializedObject.FindProperty("tireLettering");
             string previousGroup = null;
             for (int i = 0; i < channels.arraySize; i++)
             {
                 var channel = channels.GetArrayElementAtIndex(i);
                 var group = channel.FindPropertyRelative("group").stringValue;
                 if (group != previousGroup && !string.IsNullOrEmpty(group))
+                {
                     EditorGUILayout.LabelField(group, EditorStyles.boldLabel);
+                    if (group == "Tire Lettering" && tireLettering.arraySize > 0)
+                        EditorGUILayout.PropertyField(serializedObject.FindProperty("showTireLettering"));
+                }
                 previousGroup = group;
                 var color = channel.FindPropertyRelative("color");
                 var label = channel.FindPropertyRelative("label").stringValue;
@@ -42,7 +47,10 @@ namespace TezzRally.Editor
             EditorGUILayout.Space();
             editBindings = EditorGUILayout.Foldout(editBindings, "Setup and Renderer Bindings", true);
             if (editBindings)
+            {
                 EditorGUILayout.PropertyField(channels, true);
+                EditorGUILayout.PropertyField(tireLettering, true);
+            }
             if (serializedObject.ApplyModifiedProperties())
                 ((VehicleColorCustomizer)target).Apply();
         }

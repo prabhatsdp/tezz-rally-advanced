@@ -12,6 +12,7 @@ namespace TezzRally
         [SerializeField] private MusafirVehiclePreset[] presets = Array.Empty<MusafirVehiclePreset>();
         [SerializeField] private MusafirMvpDriver.Station[] stations = Array.Empty<MusafirMvpDriver.Station>();
         [SerializeField] private bool showWheelTelemetry;
+        [SerializeField] private string vehicleDisplayName = "Flash 72";
         private int stationIndex;
         private bool presetKeyHeld;
         private bool shiftUpHeld;
@@ -166,7 +167,7 @@ namespace TezzRally
             int panelHeight = 161 + (stationRows - 1) * 25 + (showWheelTelemetry ? 130 : 0) + (manual ? 74 : 0)
                 + (chaseCamera ? 72 : 0);
             GUILayout.BeginArea(new Rect(12, 12, Mathf.Min(showWheelTelemetry ? 470 : 398, Screen.width - 24), panelHeight), GUI.skin.box);
-            GUILayout.Label($"Flash 72  |  {Mathf.Abs(vehicle.ForwardSpeed) * 3.6f:0} km/h  |  " +
+            GUILayout.Label($"{vehicleDisplayName}  |  {Mathf.Abs(vehicle.ForwardSpeed) * 3.6f:0} km/h  |  " +
                 $"{(vehicle.CurrentSurfaceName ?? "Air")}  |  {vehicle.GroundedWheels}/{vehicle.WheelCount} contact");
             for (int row = 0; row < stations.Length; row += 3)
             {
