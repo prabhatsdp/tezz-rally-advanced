@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c1b526aa3aa342a99b1594da1887275, type: 3}
+  m_Name: Pulse27_SurfaceEffects
+  m_EditorClassIdentifier: Assembly-CSharp::TezzRally.WheelSurfaceEffectsLibrary
+  surfaces:
+  - surface: {fileID: 11400000, guid: 72af8730ad17f4234a9ec9e01d032636, type: 2}
+    effects: {fileID: 11400000, guid: 52b2f0944ee194214aa074dc02dc11eb, type: 2}
+  - surface: {fileID: 11400000, guid: 6326e54656b824ff5b95d9c49d2f755f, type: 2}
+    effects: {fileID: 11400000, guid: 52b2f0944ee194214aa074dc02dc11eb, type: 2}
+  - surface: {fileID: 11400000, guid: f19abf684a24248d6bde2d685a0bda44, type: 2}
+    effects: {fileID: 11400000, guid: 08a7ec1d3bea24195a77e5395ac4eb91, type: 2}
+  - surface: {fileID: 11400000, guid: fe36c3d576aa54a78807ae38400fb426, type: 2}
+    effects: {fileID: 11400000, guid: 73a291b32f3f94020b15509baa3fca2e, type: 2}
+  - surface: {fileID: 11400000, guid: 2bd09aebba3b340c2b1132e9f6d99578, type: 2}
+    effects: {fileID: 11400000, guid: 73a291b32f3f94020b15509baa3fca2e, type: 2}
+  - surface: {fileID: 11400000, guid: e77ad1a1fe38c4c78a913d2e93e89e1d, type: 2}
+    effects: {fileID: 11400000, guid: 9e3186060da5449c29182bc607afbf21, type: 2}
+  - surface: {fileID: 11400000, guid: cb12473baefbe4c63be31fafb7b8a0d9, type: 2}
+    effects: {fileID: 11400000, guid: 9c1849bc0dfc04a3c91f98cce590dff3, type: 2}
+  - surface: {fileID: 11400000, guid: 7db344d00272f4ea2aba934025d8d4e2, type: 2}
+    effects: {fileID: 11400000, guid: 3ec86987f9a264765b8b1b70686ac120, type: 2}
+  fallback: {fileID: 0}

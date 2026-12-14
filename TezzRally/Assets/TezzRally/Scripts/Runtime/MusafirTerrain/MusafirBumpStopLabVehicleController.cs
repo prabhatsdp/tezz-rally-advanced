@@ -5,7 +5,7 @@ using UnityEngine;
 namespace TezzRally
 {
     [RequireComponent(typeof(Rigidbody)), DisallowMultipleComponent]
-    public class MusafirBumpStopLabVehicleController : MonoBehaviour
+    public class MusafirBumpStopLabVehicleController : MonoBehaviour, IWheelGroundContactSource
     {
         public enum DriveMode { UsePreset, [InspectorName("4x4")] FourWheelDrive, [InspectorName("FWD")] FrontWheelDrive, [InspectorName("RWD")] RearWheelDrive }
 
@@ -27,6 +27,7 @@ namespace TezzRally
         private sealed class WheelState
         {
             public Vector3 hub, mount, bindMount;
+            public Vector3 groundHeading, groundVelocity;
             public Quaternion visualOffset;
             public MeshCollider hull;
             public Contact pending, contact;
@@ -132,6 +133,26 @@ namespace TezzRally
         public float GetWheelTravel(int i) => Vector3.Dot(wheels[i].mount.position - GetHub(i), transform.up);
         public float Wheelbase => Mathf.Abs(Vector3.Dot(wheels[0].mount.position - wheels[2].mount.position, transform.forward));
         public float TrackWidth(bool front) => Vector3.Distance(wheels[front ? 0 : 2].mount.position, wheels[front ? 1 : 3].mount.position);
+
+        public event Action<float> Stepped;
+        public event Action PoseReset;
+
+        public bool TryGetWheelGroundContact(int index, out WheelGroundContact contact)
+        {
+            contact = default;
+            if (state == null || (uint)index >= state.Length) return false;
+            var wheel = state[index];
+            if (!wheel.hasGripContact || !wheel.contact.ground) return false;
+
+            float peakSlip = wheel.surface ? wheel.surface.peakSlip : .14f;
+            float peakSideSlip = wheel.surface ? wheel.surface.peakSideSlip : .19f;
+            float slip = Mathf.Max(Mathf.Abs(wheel.slip) / Mathf.Max(.04f, peakSlip),
+                Mathf.Abs(wheel.sideSlip) / Mathf.Max(.04f, peakSideSlip));
+            contact = new WheelGroundContact(wheel.contact.ground, wheel.surface ? wheel.surface : (ScriptableObject)wheel.hardSurface,
+                wheel.contact.position, wheel.contact.normal, wheel.groundHeading, wheel.groundVelocity,
+                wheel.angularSpeed * radius, width, wheel.load, slip);
+            return true;
+        }
 
         public void Configure(MusafirVehiclePreset settings, LayerMask layers, Wheel[] rig, MusafirOffRoadTire tireSettings, DriveMode drive, float limit)
         {
@@ -307,6 +328,7 @@ namespace TezzRally
                 wheel.hull.transform.localRotation = Quaternion.identity;
             }
             ResetPowertrain();
+            PoseReset?.Invoke();
         }
 
         private void ApplySuspensionFit()
@@ -476,6 +498,7 @@ namespace TezzRally
                 w.spinStep = w.angularSpeed * Mathf.Rad2Deg * dt;
                 w.angle = Mathf.Repeat(w.lastAngle + w.spinStep, 360);
             }
+            Stepped?.Invoke(dt);
         }
 
         private void ResolveWheelSpeeds()
@@ -624,6 +647,8 @@ namespace TezzRally
             float side = Vector3.Dot(velocity, sideways);
             float slipSpeed = w.angularSpeed * radius - along;
             w.hasGripContact = true;
+            w.groundHeading = heading;
+            w.groundVelocity = heading * along + sideways * side;
             w.groundSpeed = along;
             w.sideSlip = side / Mathf.Max(1.2f, Mathf.Abs(along));
             float grip = TireGrip(surface);

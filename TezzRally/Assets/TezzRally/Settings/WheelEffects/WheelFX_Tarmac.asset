@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ded1c4b25e62b430fa15292de36bf002, type: 3}
+  m_Name: WheelFX_Tarmac
+  m_EditorClassIdentifier: Assembly-CSharp::TezzRally.WheelSurfaceEffectProfile
+  marks:
+    enabled: 1
+    material: {fileID: 2100000, guid: ff6e17b7834d241c1b396f34135f0a42, type: 2}
+    finish: 0
+    color: {r: 0.06666667, g: 0.06666667, b: 0.08235294, a: 1}
+    surfaceDarkening: 0
+    reliefDepth: 0
+    rutWidth: 0.75
+    rimHighlight: 0.46
+    groundDisplacement: 0
+    rollingDisplacement: 0
+    rollingOpacity: 0
+    skidOpacity: 0.96
+    minimumSpeed: 1.15
+    skidSlip: {x: 0.75, y: 2.3}
+    widthMultiplier: 0.72
+    segmentSpacing: 0.18
+    textureRepeatMetres: 0.6
+    groundOffset: 0.008
+    projectEdges: 1
+    lifetime: 52
+    fadeTime: 14
+    vanishDistance: 80
+    stationaryScuffSlipSpeed: 1.9
+    stationaryScuffLength: 0.27
+  particles:
+  - name: Grey tire smoke
+    enabled: 1
+    prefab: {fileID: 2089616636363903175, guid: 72a36bb119fd64f409d8e9f187224eb6, type: 3}
+    color: {r: 0.7764706, g: 0.76862746, b: 0.7921569, a: 0.8235294}
+    colorVariation: 0.12
+    rollingParticlesPerMetre: 0
+    skidParticlesPerSecond: 44
+    speedAtFullEmission: 12
+    rollingRateBySpeed:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.65
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.58
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.22
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    skidRateBySpeed:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.24
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.38
+        value: 0.6
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.22
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    skidRateByIntensity:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.46
+        value: 0.27
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    skidSlip: {x: 1.02, y: 2.5}
+    minimumRollingSpeed: 0.7
+    minimumSlipSpeed: 1.05
+    speedAtFullThrow: 17
+    throwSpeed: {x: 0.48, y: 2.8}
+    liftSpeed: {x: 0.45, y: 0.96}
+    spreadAngle: 30
+    lifetime: {x: 0.45, y: 1.04}
+    travelLength: 2.6
+    size: {x: 0.19, y: 0.46}
+    sizeByIntensity: {x: 0.79, y: 1.16}
+    opacity: {x: 0.78, y: 1}
+    aspect: {x: 0.78, y: 1.23}
+    rotation: {x: -180, y: 180}
+    shapeVariants: 4
+    overrideOpacityOverLifetime: 0
+    opacityOverLifetime:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    vehicleVelocityInherit: 0.11
+    groundOffset: 0.115
+    vanishDistance: 65
