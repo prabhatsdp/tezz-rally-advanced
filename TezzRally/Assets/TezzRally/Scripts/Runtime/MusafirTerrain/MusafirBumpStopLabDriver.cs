@@ -17,6 +17,7 @@ namespace TezzRally
         private bool presetKeyHeld;
         private bool shiftUpHeld;
         private bool shiftDownHeld;
+        private bool transmissionSwitchHeld;
         private bool rangeKeyHeld;
         private bool lockKeyHeld;
         private bool resetKeyHeld;
@@ -89,11 +90,15 @@ namespace TezzRally
                 NextPreset();
             presetKeyHeld = presetPressed;
 
-            var manual = vehicle as MusafirBumpStopLabController;
-            float wheelSteer = manual ? manual.ReadSteeringWheel() : 0;
+            var transmission = vehicle as MusafirBumpStopLabController;
+            float wheelSteer = transmission ? transmission.ReadSteeringWheel() : 0;
             float steer = wheelSteer != 0 ? wheelSteer : pad != null ? pad.leftStick.x.ReadValue() : 0;
-            if (manual)
+            if (transmission)
             {
+                bool modeSwitch = transmission.ShowTransmissionSwitch &&
+                    (keyboard?.tKey.isPressed == true || pad?.rightStickButton.isPressed == true);
+                if (modeSwitch && !transmissionSwitchHeld) transmission.ToggleTransmissionMode();
+                transmissionSwitchHeld = modeSwitch;
                 bool up = keyboard?.eKey.isPressed == true || pad?.rightShoulder.isPressed == true;
                 bool down = keyboard?.qKey.isPressed == true || pad?.leftShoulder.isPressed == true;
                 bool shiftUp = up && !shiftUpHeld;
@@ -101,7 +106,7 @@ namespace TezzRally
                 shiftUpHeld = up;
                 shiftDownHeld = down;
                 if (shiftUp != shiftDown)
-                    manual.ShiftBy(shiftUp ? 1 : -1);
+                    transmission.ShiftBy(shiftUp ? 1 : -1);
             }
             float forward = pad != null ? pad.rightTrigger.ReadValue() : 0;
             float back = pad != null ? pad.leftTrigger.ReadValue() : 0;
@@ -163,8 +168,8 @@ namespace TezzRally
             var color = GUI.backgroundColor;
             GUI.backgroundColor = new Color(.20f, .25f, .32f, .92f);
             int stationRows = (stations.Length + 2) / 3;
-            var manual = vehicle as MusafirBumpStopLabController;
-            int panelHeight = 161 + (stationRows - 1) * 25 + (showWheelTelemetry ? 130 : 0) + (manual ? 74 : 0)
+            var transmission = vehicle as MusafirBumpStopLabController;
+            int panelHeight = 161 + (stationRows - 1) * 25 + (showWheelTelemetry ? 130 : 0) + (transmission ? 74 : 0)
                 + (chaseCamera ? 72 : 0);
             GUILayout.BeginArea(new Rect(12, 12, Mathf.Min(showWheelTelemetry ? 470 : 398, Screen.width - 24), panelHeight), GUI.skin.box);
             GUILayout.Label($"{vehicleDisplayName}  |  {Mathf.Abs(vehicle.ForwardSpeed) * 3.6f:0} km/h  |  " +
@@ -203,12 +208,22 @@ namespace TezzRally
                 GUILayout.EndHorizontal();
             }
             GUILayout.Label("Gamepad: stick, triggers, X handbrake, D-pad lanes");
-            if (manual)
+            if (transmission)
             {
-                string gear = manual.IsReversing ? "R" : manual.IsShifting
-                    ? $"{manual.SelectedForwardGear} → {manual.RequestedForwardGear}"
-                    : manual.SelectedForwardGear.ToString();
-                GUILayout.Label($"Gear {gear}   |   {manual.EngineRpm:0} RPM   |   Q downshift · E upshift");
+                string gear = transmission.IsReversing ? "R" : transmission.IsShifting
+                    ? $"{transmission.SelectedForwardGear} → {transmission.RequestedForwardGear}"
+                    : transmission.SelectedForwardGear.ToString();
+                bool automatic = transmission.Mode == MusafirBumpStopLabController.TransmissionMode.Automatic;
+                string shiftHint = automatic ? "" : "   |   Q down · E up";
+                string mode = automatic ? "Auto" : "Manual";
+                GUILayout.BeginHorizontal();
+                GUILayout.Label($"Gear {gear}   |   {transmission.EngineRpm:0} RPM{shiftHint}");
+                if (transmission.ShowTransmissionSwitch)
+                {
+                    if (GUILayout.Button($"{mode} (T)", GUILayout.Width(82))) transmission.ToggleTransmissionMode();
+                }
+                else if (automatic) GUILayout.Label(mode);
+                GUILayout.EndHorizontal();
                 GUILayout.BeginHorizontal();
                 if (GUILayout.Button(vehicle.LowRange ? "Low range (L)" : "High range (L)")) vehicle.ToggleRange();
                 bool front = GUILayout.Toggle(vehicle.FrontLocked, "Front lock");

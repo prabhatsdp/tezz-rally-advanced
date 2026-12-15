@@ -7,6 +7,8 @@ namespace TezzRally
     [AddComponentMenu("TezzRally/Musafir Terrain Manual Controller")]
     public class MusafirBumpStopLabController : MusafirBumpStopLabVehicleController
     {
+        public enum TransmissionMode { Manual, Automatic }
+
         [Serializable]
         public struct ForwardGear
         {
@@ -22,6 +24,10 @@ namespace TezzRally
             [Min(0)]
             [Tooltip("Target limit for powered acceleration along the ground in m/s². The motor can use extra torque on hills. Zero disables the limit.")]
             public float maxForwardAcceleration;
+            [Range(0, .98f), Tooltip("Automatic upshift point as a fraction of this gear's powered speed ceiling. Zero uses the shared throttle-based settings.")]
+            public float automaticUpshiftOverride;
+            [Range(0, .98f), Tooltip("Automatic downshift point as a fraction of the next lower gear's powered speed ceiling. Zero uses the shared setting. Kickdown and the minimum shift gap still apply.")]
+            public float automaticDownshiftOverride;
 
             public ForwardGear(float topSpeedFraction, float pullMultiplier)
             {
@@ -29,9 +35,43 @@ namespace TezzRally
                 this.pullMultiplier = pullMultiplier;
                 torqueRampUpTime = 0;
                 maxForwardAcceleration = 0;
+                automaticUpshiftOverride = automaticDownshiftOverride = 0;
             }
         }
 
+        [Serializable]
+        private sealed class AutomaticShiftSettings
+        {
+            [Range(.2f, .98f), Tooltip("Fraction of the current gear's powered speed ceiling at light throttle.")]
+            public float lightThrottleUpshift = .76f;
+            [Range(.2f, .98f), Tooltip("Fraction of the current gear's powered speed ceiling at full throttle.")]
+            public float fullThrottleUpshift = .89f;
+            [Range(0, .5f), Tooltip("Minimum throttle required for an upshift.")]
+            public float minimumUpshiftThrottle = .08f;
+            [Range(.05f, .98f), Tooltip("Downshift below this fraction of the next lower gear's powered speed ceiling.")]
+            public float downshiftPoint = .57f;
+            [Range(.05f, 1), Tooltip("Request a lower gear earlier at or above this throttle input. Set to 1 to require a fully pressed pedal.")]
+            public float kickdownThrottle = .86f;
+            [Range(.05f, .98f), Tooltip("Downshift below this fraction of the lower gear's ceiling when kickdown is requested.")]
+            public float kickdownPoint = .76f;
+            [Range(.02f, .30f), Tooltip("Minimum gap between upshift and downshift points, as a fraction of the lower gear's speed ceiling.")]
+            public float shiftHysteresis = .10f;
+            [Min(0), Tooltip("Seconds to wait after an automatic shift completes before requesting another shift.")]
+            public float shiftCooldown = .36f;
+            [Range(0, 60), Tooltip("Hold the current gear on uphill slopes at or above this angle. Zero disables uphill hold.")]
+            public float uphillHoldAngle = 18;
+            [Min(0), Tooltip("Highest gear automatic can shift up into. Zero allows all configured forward gears.")]
+            public int maximumGear;
+            [Min(0), Tooltip("Below this speed in km/h, prepare first gear for launch.")]
+            public float firstGearAtKph = 1f;
+        }
+
+        [Header("Transmission")]
+        [SerializeField, Tooltip("Select the starting mode. Automatic shifts the forward gears. Reverse still uses the existing driver input.")]
+        private TransmissionMode transmissionMode;
+        [SerializeField, Tooltip("Show a Manual/Auto switch in the playground HUD and enable its keyboard and gamepad shortcuts.")]
+        private bool showTransmissionSwitch;
+        [SerializeField] private AutomaticShiftSettings automaticShiftSettings = new();
         [SerializeField, Tooltip("One row per forward gear, in order. Add or remove rows to change the number of gears. Give later gears a higher speed fraction. Reverse is handled by the Down Arrow or reverse pedal input.")]
         private ForwardGear[] forwardGears =
         {
@@ -69,23 +109,29 @@ namespace TezzRally
 
         private int forwardGear = 1;
         private int requestedGear = 1;
-        private float shiftRemaining;
+        private float shiftRemaining, automaticShiftRemaining;
         private float appliedMotorForce, resistanceAcceleration, previousGradeAcceleration;
         private Vector3 previousGroundVelocity;
         private bool hasAccelerationSample;
         private bool responseReversing;
 
-        private ForwardGear CurrentGear => forwardGears is { Length: > 0 }
-            ? forwardGears[forwardGear - 1] : new ForwardGear(1, 1);
+        private ForwardGear GearAt(int gear) => forwardGears is { Length: > 0 }
+            ? forwardGears[gear - 1] : new ForwardGear(1, 1);
 
         public int ForwardGearCount => Mathf.Max(1, forwardGears?.Length ?? 0);
         public int SelectedForwardGear => forwardGear;
         public int RequestedForwardGear => requestedGear;
         public bool IsShifting => shiftRemaining > 0;
+        public TransmissionMode Mode => transmissionMode;
+        public bool ShowTransmissionSwitch => showTransmissionSwitch;
         public bool IsReversing { get; private set; }
         public float EngineRpm { get; private set; }
 
-        private void OnEnable() => wheelSteering?.Enable();
+        private void OnEnable()
+        {
+            automaticShiftSettings ??= new AutomaticShiftSettings();
+            wheelSteering?.Enable();
+        }
         private void OnDisable()
         {
             wheelSteering?.Disable();
@@ -103,12 +149,22 @@ namespace TezzRally
 
         public void ShiftBy(int direction)
         {
-            if (IsShifting || direction == 0)
-                return;
-            requestedGear = Mathf.Clamp(forwardGear + Math.Sign(direction), 1, ForwardGearCount);
+            if (Mode == TransmissionMode.Manual && !IsShifting && direction != 0)
+                BeginShift(Mathf.Clamp(forwardGear + Math.Sign(direction), 1, ForwardGearCount));
+        }
+
+        public void SetTransmissionMode(TransmissionMode mode) => transmissionMode = mode;
+
+        public void ToggleTransmissionMode() => SetTransmissionMode(Mode == TransmissionMode.Manual
+            ? TransmissionMode.Automatic : TransmissionMode.Manual);
+
+        private void BeginShift(int gear)
+        {
+            requestedGear = gear;
             if (requestedGear == forwardGear)
                 return;
             shiftRemaining = shiftDuration;
+            automaticShiftRemaining = shiftRemaining + automaticShiftSettings.shiftCooldown;
             if (!IsShifting)
                 forwardGear = requestedGear;
         }
@@ -116,7 +172,7 @@ namespace TezzRally
         protected override void ResetPowertrain()
         {
             forwardGear = requestedGear = 1;
-            shiftRemaining = 0;
+            shiftRemaining = automaticShiftRemaining = 0;
             IsReversing = false;
             EngineRpm = idleRpm;
             ResetMotorResponse();
@@ -135,11 +191,14 @@ namespace TezzRally
             MusafirVehicleTuning settings, float throttle, float brake, bool parkBrake, float speed, float deltaTime)
         {
             shiftRemaining = Mathf.Max(0, shiftRemaining - deltaTime);
+            automaticShiftRemaining = Mathf.Max(0, automaticShiftRemaining - deltaTime);
             requestedGear = Mathf.Clamp(requestedGear, 1, ForwardGearCount);
             forwardGear = Mathf.Clamp(IsShifting ? forwardGear : requestedGear, 1, ForwardGearCount);
-            var gear = CurrentGear;
             IsReversing = throttle < 0 || (throttle == 0 && speed < -.35f);
-            float limit = IsReversing ? settings.reverseSpeed : settings.forwardSpeed * Mathf.Clamp(gear.topSpeedFraction, .05f, 1);
+            if (Mode == TransmissionMode.Automatic)
+                UpdateAutomaticShift(settings, throttle, brake, parkBrake, speed);
+            var gear = GearAt(forwardGear);
+            float limit = IsReversing ? settings.reverseSpeed : ForwardSpeedLimit(settings, gear);
             float rimSpeed = Mathf.Max(Mathf.Abs(speed), FastestDrivenTireSpeed());
             float targetRpm = IsShifting && !IsReversing ? idleRpm :
                 Mathf.Lerp(idleRpm, Mathf.Max(idleRpm, redlineRpm), rimSpeed / Mathf.Max(.05f, limit / RangeRatio));
@@ -152,10 +211,64 @@ namespace TezzRally
             return (limit, pull, coast);
         }
 
+        private void UpdateAutomaticShift(MusafirVehicleTuning settings, float throttle, float brake, bool parkBrake, float speed)
+        {
+            var automatic = automaticShiftSettings;
+            if (GroundedWheels == 0) return;
+
+            var first = GearAt(1);
+            float firstUpshift = PoweredSpeedLimit(settings, first) * UpshiftPoint(automatic, first, 0);
+            float launchSpeed = Mathf.Min(automatic.firstGearAtKph / 3.6f, firstUpshift * .5f);
+            if (Mathf.Abs(speed) <= launchSpeed)
+            {
+                forwardGear = requestedGear = 1;
+                shiftRemaining = automaticShiftRemaining = 0;
+                return;
+            }
+
+            if (IsReversing || speed <= 0 || parkBrake || IsShifting || automaticShiftRemaining > 0) return;
+
+            var current = GearAt(forwardGear);
+            if (forwardGear > 1)
+            {
+                var lower = GearAt(forwardGear - 1);
+                float downshift = current.automaticDownshiftOverride > 0 ? current.automaticDownshiftOverride : automatic.downshiftPoint;
+                if (throttle >= automatic.kickdownThrottle) downshift = Mathf.Max(downshift, automatic.kickdownPoint);
+
+                // The lower gear must be able to accept this speed without immediately shifting up again.
+                float earliestLowerUpshift = UpshiftPoint(automatic, lower, 0);
+                downshift = Mathf.Max(0, Mathf.Min(downshift, earliestLowerUpshift - automatic.shiftHysteresis));
+                if (speed <= PoweredSpeedLimit(settings, lower) * downshift)
+                {
+                    BeginShift(forwardGear - 1);
+                    return;
+                }
+            }
+
+            int maximum = automatic.maximumGear > 0 ? Mathf.Min(automatic.maximumGear, ForwardGearCount) : ForwardGearCount;
+            if (forwardGear >= maximum || brake > 0 || throttle < automatic.minimumUpshiftThrottle ||
+                speed < PoweredSpeedLimit(settings, current) * UpshiftPoint(automatic, current, throttle)) return;
+
+            if (automatic.uphillHoldAngle > 0 && TryGetGroundDriveMotion(out Vector3 heading, out _) &&
+                Vector3.Dot(heading, -Physics.gravity.normalized) >= Mathf.Sin(automatic.uphillHoldAngle * Mathf.Deg2Rad)) return;
+
+            BeginShift(forwardGear + 1);
+        }
+
+        private static float ForwardSpeedLimit(MusafirVehicleTuning settings, ForwardGear gear) =>
+            settings.forwardSpeed * Mathf.Clamp(gear.topSpeedFraction, .05f, 1);
+
+        private float PoweredSpeedLimit(MusafirVehicleTuning settings, ForwardGear gear) =>
+            Mathf.Max(.2f, ForwardSpeedLimit(settings, gear) / RangeRatio);
+
+        private static float UpshiftPoint(AutomaticShiftSettings settings, ForwardGear gear, float throttle) =>
+            gear.automaticUpshiftOverride > 0 ? gear.automaticUpshiftOverride :
+                Mathf.Lerp(settings.lightThrottleUpshift, Mathf.Max(settings.lightThrottleUpshift, settings.fullThrottleUpshift), throttle);
+
         protected override float ShapeMotorForce(float requestedForce, float fullForce, float mass, bool braking, float dt)
         {
             bool reversing = requestedForce < 0;
-            var gear = CurrentGear;
+            var gear = GearAt(forwardGear);
             float rampTime = reversing ? reverseTorqueRampUpTime : gear.torqueRampUpTime;
             float accelerationLimit = reversing ? maxReverseAcceleration : gear.maxForwardAcceleration;
             if (requestedForce == 0 || (rampTime <= 0 && accelerationLimit <= 0))

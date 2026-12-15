@@ -13,14 +13,20 @@ namespace TezzRally.Editor
     public static class MusafirRallyTrimValidation
     {
         private const string ScenePath = "Assets/TezzRally/Scenes/TestLevels/Pulse27_RallyTrimPlayground.unity";
+        private const string EffectsScenePath = "Assets/TezzRally/Scenes/TestLevels/Pulse27_RallyTrimWheelEffectsPlayground.unity";
         private const string Running = "TezzRally.Musafir.ValidateRallyTrim";
+        private const string TestAutomatic = "TezzRally.Musafir.ValidateAutomatic";
         private const float Dt = .02f;
 
-        public static void RunPlayMode()
+        public static void RunPlayMode() => EnterPlayMode(ScenePath, false);
+        public static void RunAutomaticPlayMode() => EnterPlayMode(EffectsScenePath, true);
+
+        private static void EnterPlayMode(string scene, bool automatic)
         {
             if (!Application.isBatchMode) throw new InvalidOperationException("Run this check in Unity batch mode without -quit.");
-            EditorSceneManager.OpenScene(ScenePath);
+            EditorSceneManager.OpenScene(scene);
             SessionState.SetBool(Running, true);
+            SessionState.SetBool(TestAutomatic, automatic);
             EditorApplication.EnterPlaymode();
         }
 
@@ -31,12 +37,15 @@ namespace TezzRally.Editor
         {
             if (state != PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool(Running, false)) return;
             SessionState.EraseBool(Running);
+            bool automatic = SessionState.GetBool(TestAutomatic, false);
+            SessionState.EraseBool(TestAutomatic);
             var simulation = Physics.simulationMode;
             int exit = 0;
             try
             {
                 Physics.simulationMode = SimulationMode.Script;
-                Validate();
+                if (automatic) ValidateAutomatic();
+                else Validate();
             }
             catch (Exception exception)
             {
@@ -45,6 +54,169 @@ namespace TezzRally.Editor
             }
             finally { Physics.simulationMode = simulation; }
             EditorApplication.Exit(exit);
+        }
+
+        private static void ValidateAutomatic()
+        {
+            var driver = Object.FindAnyObjectByType<MusafirBumpStopLabDriver>();
+            var car = driver ? driver.Vehicle as MusafirBumpStopLabController : null;
+            const MusafirBumpStopLabController.TransmissionMode manual = MusafirBumpStopLabController.TransmissionMode.Manual;
+            const MusafirBumpStopLabController.TransmissionMode automatic = MusafirBumpStopLabController.TransmissionMode.Automatic;
+            Require(car && car.ShowTransmissionSwitch && car.Mode == manual, "The Pulse27 should start in Manual and offer the mode switch.");
+            driver.enabled = false;
+            var bodies = car.GetComponentsInChildren<Rigidbody>();
+            foreach (var body in bodies) body.interpolation = RigidbodyInterpolation.None;
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                Send(Key.T);
+                Require(car.Mode == automatic, "T should select Automatic.");
+                Send(Key.T);
+                Require(car.Mode == automatic, "Holding T should toggle once.");
+                Send();
+                Send(Key.E);
+                Require(!car.IsShifting && car.SelectedForwardGear == 1, "Q/E should leave forward selection to Automatic.");
+                Send();
+                Send(Key.T);
+                Require(car.Mode == manual, "T should return to Manual.");
+                Send();
+            }
+            finally { InputSystem.RemoveDevice(keyboard); }
+
+            car.SetTransmissionMode(automatic);
+            PlaceFlat();
+            var changes = new System.Collections.Generic.List<int> { car.SelectedForwardGear };
+            float firstUpshift = 0;
+            car.SetDriverInput(0, 1, 0);
+            for (int i = 0; i < 540 && car.SelectedForwardGear < 5; i++)
+            {
+                float speed = car.ForwardSpeed;
+                Tick();
+                if (car.IsShifting)
+                {
+                    if (car.SelectedForwardGear == 1 && firstUpshift == 0) firstUpshift = speed;
+                    Require(Enumerable.Range(0, 4).All(wheel => Mathf.Abs(car.GetWheelTorque(wheel)) < .01f),
+                        "Automatic must use the existing shift torque cut.");
+                }
+                else if (car.SelectedForwardGear != changes[^1]) changes.Add(car.SelectedForwardGear);
+            }
+            Require(changes.SequenceEqual(new[] { 1, 2, 3, 4, 5 }), "Sustained throttle should shift progressively through the forward gears.");
+
+            car.SetDriverInput(0, 0, 1);
+            for (int i = 0; i < 150; i++) Tick();
+            Require(car.SelectedForwardGear == 1 && Mathf.Abs(car.ForwardSpeed) < .35f, "Automatic should return to first after braking to a stop.");
+            car.SetDriverInput(0, -1, 0);
+            for (int i = 0; i < 100; i++) Tick();
+            Require(car.IsReversing && car.ForwardSpeed < -.7f && car.SelectedForwardGear == 1,
+                "Reverse should keep the current input and torque response while in Automatic.");
+
+            car.ToggleRange();
+            PlaceFlat();
+            car.SetDriverInput(0, 1, 0);
+            float lowRangeUpshift = 0;
+            for (int i = 0; i < 250 && !car.IsShifting; i++)
+            {
+                lowRangeUpshift = car.ForwardSpeed;
+                Tick();
+            }
+            Require(car.RequestedForwardGear == 2 && Mathf.Abs(lowRangeUpshift * car.RangeRatio - firstUpshift) < .35f,
+                "Low range should scale its upshift point with the transfer ratio.");
+            car.ToggleRange();
+
+            car.SetTransmissionMode(manual);
+            PlaceFlat();
+            car.ShiftBy(1);
+            for (int i = 0; i < 15; i++) Tick();
+            car.ShiftBy(1);
+            for (int i = 0; i < 35; i++) Tick();
+            Require(car.SelectedForwardGear == 3, "Manual should still accept both upshifts.");
+            car.SetTransmissionMode(automatic);
+            SetSpeed(car.Body.rotation * Vector3.forward, 6.4f);
+            car.SetDriverInput(0, .25f, 0);
+            Tick();
+            Require(!car.IsShifting && car.SelectedForwardGear == 3, "Light throttle should hold third at the kickdown test speed.");
+            SetSpeed(car.Body.rotation * Vector3.forward, 6.4f);
+            car.SetDriverInput(0, 1, 0);
+            Tick();
+            Require(car.IsShifting && car.RequestedForwardGear == 2, "Full throttle should kick down at the same road speed.");
+
+            var tune = new SerializedObject(car);
+            var firstGear = tune.FindProperty("forwardGears").GetArrayElementAtIndex(0);
+            firstGear.FindPropertyRelative("automaticUpshiftOverride").floatValue = .6f;
+            tune.FindProperty("automaticShiftSettings.maximumGear").intValue = 2;
+            tune.ApplyModifiedPropertiesWithoutUndo();
+            PlaceFlat();
+            car.SetDriverInput(0, 1, 0);
+            float customUpshift = 0;
+            for (int i = 0; i < 350; i++)
+            {
+                float speed = car.ForwardSpeed;
+                Tick();
+                if (customUpshift == 0 && car.IsShifting) customUpshift = speed;
+            }
+            Require(customUpshift > 1.4f && customUpshift < firstUpshift - .35f && car.SelectedForwardGear == 2 && car.ForwardSpeed > 8,
+                "A per-gear threshold should advance the first upshift and Maximum Gear should prevent third.");
+            firstGear.FindPropertyRelative("automaticUpshiftOverride").floatValue = 0;
+            tune.FindProperty("automaticShiftSettings.maximumGear").intValue = 0;
+            tune.ApplyModifiedPropertiesWithoutUndo();
+
+            Transform slopeStart = driver.Stations.Single(station => station.label == "28 Degree Hill").spawn;
+            Require(Physics.Raycast(slopeStart.position + slopeStart.forward * 19.5f + Vector3.up * 10, Vector3.down,
+                out var slope, 20, LayerMask.GetMask("RallyEnvironment")), "The hill test must find the authored slope.");
+            Vector3 uphill = Vector3.ProjectOnPlane(slopeStart.forward, slope.normal).normalized;
+            car.ResetPose(slope.point + Vector3.up * .045f, Quaternion.LookRotation(uphill, slope.normal));
+            Physics.SyncTransforms();
+            Vector3 hold = -Vector3.ProjectOnPlane(Physics.gravity, slope.normal);
+            for (int i = 0; i < 75; i++)
+            {
+                foreach (var body in bodies) body.AddForce(hold, ForceMode.Acceleration);
+                Tick();
+            }
+            Require(car.GroundedWheels == 4, "The car needs tire contact on the 28° slope to test uphill hold.");
+            SetSpeed(uphill, firstUpshift + .12f);
+            car.SetDriverInput(0, 1, 0);
+            Tick();
+            Require(!car.IsShifting && car.SelectedForwardGear == 1, "The automatic should hold first on the uphill grade above its flat upshift speed.");
+            for (int i = 0; i < 300 && HillDistance() < 26.5f; i++) Tick();
+            Require(HillDistance() >= 26.5f, "The automatic should still crest the 28° hill.");
+
+            Transform flat = driver.Stations[0].spawn;
+            car.ResetPose(flat.position + Vector3.up * 10, flat.rotation);
+            SetSpeed(flat.forward, 9);
+            car.SetDriverInput(0, 1, 0);
+            for (int i = 0; i < 10; i++) Tick();
+            Require(car.GroundedWheels == 0 && !car.IsShifting && car.SelectedForwardGear == 1,
+                "Automatic should hold gear while airborne even above its normal upshift speed.");
+            Debug.Log($"TEZZ Auto shifted {string.Join(" → ", changes)}. First upshift {firstUpshift * 3.6f:F1} km/h normal, " +
+                $"{lowRangeUpshift * 3.6f:F1} km/h low range, {customUpshift * 3.6f:F1} km/h with the override. " +
+                "Mode toggle, braking, reverse, kickdown, maximum gear, uphill hold and airborne checks passed.");
+
+            float HillDistance() => Vector3.Dot(car.Body.position - slopeStart.position, slopeStart.forward);
+
+            void PlaceFlat()
+            {
+                driver.ResetAt(0);
+                Physics.SyncTransforms();
+                for (int i = 0; i < 70; i++) Tick();
+            }
+
+            void SetSpeed(Vector3 direction, float speed)
+            {
+                foreach (var body in bodies) body.linearVelocity = direction * speed;
+            }
+
+            void Tick()
+            {
+                car.Step(Dt);
+                Physics.Simulate(Dt);
+            }
+
+            void Send(params Key[] keys)
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+                InputSystem.Update();
+                driver.SendMessage("Update");
+            }
         }
 
         private static void Validate()

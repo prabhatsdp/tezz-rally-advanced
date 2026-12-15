@@ -3492,6 +3492,20 @@ MonoBehaviour:
   frontLocked: 0
   rearLocked: 0
   centerLocked: 0
+  transmissionMode: 0
+  showTransmissionSwitch: 1
+  automaticShiftSettings:
+    lightThrottleUpshift: 0.76
+    fullThrottleUpshift: 0.89
+    minimumUpshiftThrottle: 0.08
+    downshiftPoint: 0.57
+    kickdownThrottle: 0.86
+    kickdownPoint: 0.76
+    shiftHysteresis: 0.1
+    shiftCooldown: 0.36
+    uphillHoldAngle: 18
+    maximumGear: 0
+    firstGearAtKph: 1
   forwardGears:
   - topSpeedFraction: 0.36
     pullMultiplier: 1.15

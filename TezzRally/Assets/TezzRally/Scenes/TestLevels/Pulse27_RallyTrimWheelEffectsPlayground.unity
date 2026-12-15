@@ -5742,8 +5742,16 @@ PrefabInstance:
       value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: transmissionMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.mass
       value: 1600
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: fullReductionAtKph
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: rideHeightOffsetCm
@@ -5752,6 +5760,10 @@ PrefabInstance:
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: compressionTravelCm
       value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: maximumSteeringAngle
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.brakeForce
@@ -5788,6 +5800,10 @@ PrefabInstance:
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.wheelInertia
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
+      propertyPath: highSpeedSteeringFraction
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: customTuning.lowSpeedSteer
@@ -5863,7 +5879,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: forwardGears.Array.data[0].topSpeedFraction
-      value: 0.1
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5102619171006311820, guid: 05627c6e3ca14e3a902410e9b1bb0067, type: 3}
       propertyPath: forwardGears.Array.data[1].topSpeedFraction
@@ -5973,9 +5989,9 @@ MonoBehaviour:
   markChunks: 24
   segmentsPerChunk: 64
   maxParticlesPerLayerPerStep: 8
-  maxLiveParticles: 440
-  teleportDistance: 3
-  clearEffectsOnReset: 0
+  maxLiveParticles: 1000
+  teleportDistance: 200
+  clearEffectsOnReset: 1
 --- !u!1 &1199161458
 GameObject:
   m_ObjectHideFlags: 0
